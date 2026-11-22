@@ -322,10 +322,50 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 .up-cat span{position:absolute;top:-16px;left:50%;translate:-50% 0;color:var(--cream);font-family:var(--display);font-weight:700;animation:bob 1s ease-in-out infinite}
 .up-cat.jump{animation:launch .6s ease-in}
 
-.foot-cat{display:block;width:90px;margin:0 auto 4px}
+.foot-cat{display:block;width:90px;margin:0 auto 4px;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.foot-cat.holding{animation:purr .18s linear infinite}
+
+/* Estrella dorada que se deja atrapar */
+.gold-star{position:fixed;z-index:38;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,rgba(255,217,138,.55),transparent 70%);font-size:30px;line-height:54px;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}
+.gold-star.go{display:block;animation:goldfly 3.4s linear forwards}
+.gold-star.still{display:block}
+.gold-star::after{content:"";position:absolute;top:50%;left:100%;width:110px;height:3px;border-radius:3px;translate:0 -50%;background:linear-gradient(90deg,#ffd98a,transparent);pointer-events:none}
+
+/* Libro de secretos */
+.book-count{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:12px 16px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 18%,transparent),color-mix(in srgb,var(--b) 16%,transparent));border:1px solid var(--line)}
+.book-count b{font-family:var(--display);font-size:1.9rem;color:var(--cream);line-height:1}
+.book-count span{color:var(--muted);font-size:.88rem}
+.secrets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sec{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04)}
+.sec .se{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);font-size:1.3rem}
+.sec .sx{flex:1;min-width:0}
+.sec .sx b{display:block;font-family:var(--display);font-weight:600;color:var(--cream)}
+.sec .sx small{display:block;color:var(--muted);font-family:var(--hand);font-size:1.15rem;line-height:1.2}
+.sec.lock .sx b{color:var(--muted);letter-spacing:.2em}
+.sec.found{cursor:pointer;border-color:rgba(255,217,138,.35);background:linear-gradient(90deg,rgba(255,217,138,.12),rgba(255,255,255,.03));transition:transform .2s}
+.sec.found:hover{transform:translateX(4px)}
+.sec.found{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.sec.holding{animation:purr .18s linear infinite}
+.sec.heart{border-color:rgba(255,127,176,.55);background:linear-gradient(90deg,rgba(255,127,176,.2),rgba(255,255,255,.03))}
+.sec.heart .se{background:rgba(255,127,176,.35);box-shadow:0 0 16px rgba(255,127,176,.6)}
+.sec.found .se{background:color-mix(in srgb,var(--gold) 30%,transparent);box-shadow:0 0 14px rgba(255,217,138,.45)}
+
+/* Guardado y respaldo */
+.save-ok{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:16px;background:rgba(155,231,184,.1);border:1px solid rgba(155,231,184,.3);color:var(--ink);font-size:.9rem}
+.save-ok.warn{background:rgba(255,154,176,.1);border-color:rgba(255,154,176,.35)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn.soft{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.backup-box{margin-top:14px}
+.backup-box[hidden]{display:none}
+.backup-box textarea{width:100%;min-height:90px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.06);color:var(--ink);font:.8rem/1.4 ui-monospace,monospace;resize:vertical;word-break:break-all}
+.backup-box textarea:focus{outline:none;border-color:var(--a)}
+.backup-box .btns{margin-top:10px}
+.backup-msg{min-height:1.4em;margin:10px 0 0;text-align:center;color:var(--cream);font-family:var(--hand);font-size:1.25rem}
 
 .pop{position:fixed;z-index:30;pointer-events:none;font-size:22px;animation:burst 1.2s ease-out forwards}
 
+@keyframes purr{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px) rotate(-1deg)}75%{transform:translateX(1.5px) rotate(1deg)}}
+@keyframes goldfly{0%{transform:translate(0,0) rotate(-24deg);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate(var(--gx,-70vw),var(--gy,35vh)) rotate(-24deg);opacity:0}}
 @keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
 @keyframes drift{from{margin-left:-6px}to{margin-left:50px}}
 @keyframes breathe{from{transform:translate(0,0) scale(1)}to{transform:translate(3%,2%) scale(1.08)}}
@@ -488,18 +528,28 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   </section>
 
   <section class="panel" id="letter-sec" hidden aria-labelledby="t-letter" data-cat="lila,der" data-tail="negro">
-    <div class="head"><div class="badge" aria-hidden="true">💌</div><div><p class="kicker">Secreto encontrado 🤫</p><h2 id="t-letter">Tu cartita escondida</h2></div></div>
-    <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="secret">
-      <span class="flap" aria-hidden="true"></span><span class="seal" aria-hidden="true">💗</span>
-      <span class="env-label">Toca para abrir</span>
-    </button>
-    <div class="letter secret" id="secret" hidden>
-      <div class="secret-text" id="secret-text"></div>
-      <p class="sign" id="secret-sign"></p>
-    </div>
+    <div class="head"><div class="badge" aria-hidden="true">📖</div><div><p class="kicker">Secretos encontrados 🤫</p><h2 id="t-letter">Tu libro de secretos</h2></div></div>
+    <div class="book-count"><b id="sec-count">0</b><span id="sec-text">secretos encontrados</span></div>
+    <p class="copy">Este cielito esconde más cositas. Cada secreto deja una pista… pero no muy clara 🐾</p>
+    <ul class="secrets" id="secrets"></ul>
   </section>
 
-  <svg class="foot-cat" viewBox="0 0 120 56" aria-hidden="true" focusable="false">
+  <section class="panel" aria-labelledby="t-save">
+    <div class="head"><div class="badge" aria-hidden="true">💾</div><div><p class="kicker">Tu cielito guardado</p><h2 id="t-save">Nada se pierde</h2></div></div>
+    <p class="save-ok" id="save-ok"><span aria-hidden="true">✅</span><span id="save-text">Todo se guarda solito en este dispositivo.</span></p>
+    <p class="copy">Tus deseos, stickers, colores, ánimos, mimos y secretos se guardan automáticamente. Si cambias de celular o de navegador, copia tu código de respaldo y pégalo en el nuevo.</p>
+    <div class="btns">
+      <button class="btn soft" id="bk-copy" type="button">Copiar mi código 📋</button>
+      <button class="btn soft" id="bk-open" type="button">Restaurar 🔄</button>
+    </div>
+    <div class="backup-box" id="bk-box" hidden>
+      <textarea id="bk-text" aria-label="Código de respaldo" placeholder="Pega aquí tu código de respaldo…" spellcheck="false"></textarea>
+      <div class="btns"><button class="btn" id="bk-load" type="button">Restaurar mi cielito</button></div>
+    </div>
+    <p class="backup-msg" id="bk-msg" aria-live="polite"></p>
+  </section>
+
+  <svg class="foot-cat" id="foot-cat" viewBox="0 0 120 56" aria-hidden="true" focusable="false">
     <path d="M100 44q18 2 14-14" fill="none" stroke="#3b4a8a" stroke-width="9" stroke-linecap="round"/><path d="M100 44q18 2 14-14" fill="none" stroke="#ffb27a" stroke-width="5" stroke-linecap="round"/>
     <ellipse cx="66" cy="42" rx="38" ry="14" fill="#ffb27a" stroke="#3b4a8a" stroke-width="3"/>
     <path d="M22 30 20 12l12 9zM48 30l4-18-14 8z" fill="#ffb27a" stroke="#3b4a8a" stroke-width="3" stroke-linejoin="round"/>
@@ -530,7 +580,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 
 <div class="egg" id="egg" hidden role="dialog" aria-modal="true" aria-labelledby="egg-title">
   <div class="egg-card">
-    <p class="egg-kick">🐾 ¡Encontraste un secreto! 🐾</p>
+    <p class="egg-kick" id="egg-kick">🐾 ¡Encontraste un secreto! 🐾</p>
     <h2 id="egg-title">El gatito de la luna te guardaba esto</h2>
     <button class="envelope" id="egg-env" type="button">
       <span class="flap" aria-hidden="true"></span><span class="seal" aria-hidden="true">💗</span>
@@ -544,6 +594,8 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   </div>
 </div>
 
+<button class="gold-star" id="gold-star" type="button" aria-label="Estrella dorada, atrápala">🌟</button>
+
 <div class="cheer" id="cheer" aria-live="polite"><span class="say" id="cheer-say"></span></div>
 <button class="up-cat" id="up-cat" type="button" aria-label="Volver arriba"><span aria-hidden="true">↑</span></button>
 
@@ -556,7 +608,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
    ✏️  PERSONALIZA AQUÍ  (Oswaldo)
    ================================================================ */
 const CONFIG = {
-  // La cartita escondida. Usa \n para saltos de línea.
+  // La cartita del gatito de la luna (primer secreto). Usa \n para saltos de línea.
   carta: 'Alondra:\n\n' +
          '¡Vaya! Parece que encontraste uno de los pequeños secretos de esta página. ☁️💌\n\n' +
          'Quería dejarte algo escondido por aquí, un mensajito que pudieras encontrar cualquier día, incluso cuando menos te lo esperes.\n\n' +
@@ -567,6 +619,66 @@ const CONFIG = {
          'P. D. Si llegaste hasta aquí, ¡felicidades! Has desbloqueado un secreto. Espero que te haya sacado una sonrisa. ☁️',
 
   firma: '— Porterito 💙',
+
+  /* 💗 CARTA SORPRESA (secreto oculto, sin pista y fuera del libro).
+     Cómo se abre (solo tú lo sabes):
+       1) Primero tiene que encontrar los 7 secretos.
+       2) Luego, en el libro de secretos, MANTENER PRESIONADO 3 segundos
+          el renglón "👑 El secreto final".
+     Atajo para ti: si le mandas el enlace terminado en  ?sorpresa=1
+     la carta se abre sola (por si algún día quieres dársela directo).
+     ✏️ Cambia este texto por tus propias palabras. */
+  declaracion: 'Alondra:\n\n' +
+    'Si estás leyendo esto, es porque encontraste el secreto más escondido de todo el cielito. Este no tenía pista, ni gatito que te avisara. Lo guardé aquí porque me daba un poquito de miedo decírtelo de frente. 🙈\n\n' +
+    'Hice esta página con mucho cariño, pero la verdad es que no fue solo cariño. Cada mensajito, cada gatito y cada secreto los pensé en ti, porque me gustas, Alondra. Me gusta tu forma de ser, cómo te ríes, cómo haces especiales las cosas pequeñas y lo bien que me siento cuando platico contigo.\n\n' +
+    'No te escribo esto para que sientas presión ni para que me respondas algo en especial. Solo quería que lo supieras, porque creo que las cosas bonitas merecen decirse.\n\n' +
+    'Pase lo que pase, este cielito sigue siendo tuyo, y yo sigo aquí. 💙\n\n' +
+    'P. D. Si quieres, podemos platicarlo. Y si no, también está bien: no cambia nada lo mucho que te aprecio. ☁️',
+  firmaDeclaracion: '— Oswaldo 💙',
+
+  // Apodo secreto: si lo escribe en el frasquito de deseos, se abre un secreto.
+  palabra: 'porterito',
+
+  /* 🥚 Los secretos escondidos.
+     - pista: lo que se ve en el libro mientras sigue bloqueado (que sea misteriosa).
+     - texto: la cartita que se abre al encontrarlo.
+     Cómo se encuentra cada uno (no se lo digas 🤫):
+       luna     → tocar al gatito de la luna 9 veces seguidas
+       fugaz    → atrapar la estrella dorada que cruza la pantalla de vez en cuando
+       palabra  → escribir el apodo (arriba) en el frasquito de deseos
+       fecha    → tocar los meses Feb → Sep → Oct (2, 9 y su mes: 29 de octubre)
+       cazadora → que el michi atrape 20 puntitos rojos en total
+       dormilon → mantener presionado el gatito naranja del final 3 segundos
+       final    → aparece solo cuando encuentra todos los demás */
+  secretos: [
+    { id: 'luna', emoji: '🌙', nombre: 'La carta de la luna',
+      pista: 'Un gato tiene siete vidas… el de la luna pide dos más.',
+      titulo: 'El gatito de la luna te guardaba esto', texto: null },
+    { id: 'fugaz', emoji: '🌟', nombre: 'La estrella atrapada',
+      pista: 'No todas las estrellas son de adorno. Algunas son doradas y pasan sin avisar.',
+      titulo: '¡Atrapaste una estrella fugaz!',
+      texto: 'Alondra:\n\nDicen que cuando ves una estrella fugaz tienes que pedir un deseo. Tú hiciste algo mejor: la atrapaste. 🌟\n\nAsí que este deseo es tuyo para siempre. Guárdalo en tu frasquito, piénsalo bonito y no se lo cuentes a nadie (bueno, al gatito sí).\n\nOjalá todo lo que persigues llegue tan rápido como esa estrellita.' },
+    { id: 'palabra', emoji: '🔑', nombre: 'La palabra mágica',
+      pista: 'El frasquito reconoce el apodo de quien hizo este cielito.',
+      titulo: 'El frasquito conoce esa palabra 🫙',
+      texto: 'Alondra:\n\nSí, ese es mi apodo, y sí, lo escondí aquí a propósito. 😄\n\nEste cielito lo hice pensando en que tuvieras un rinconcito tuyo: para tus deseos, tus días buenos y también los no tan buenos.\n\nGracias por darte el tiempo de explorarlo. Significa mucho que llegues hasta aquí.' },
+    { id: 'fecha', emoji: '🎂', nombre: 'Los colores de tu día',
+      pista: 'Pinta el cielo con los números de tu cumpleaños: primero el día, cifra por cifra, y luego el mes.',
+      titulo: '¡Pintaste el cielo con tu fecha!',
+      texto: 'Alondra:\n\nEl 29 de octubre no es un día cualquiera: es el día en que llegó al mundo alguien que lo hace más bonito. 🎂\n\nQue cada año que cumplas venga lleno de risas, de pastelito, de gente que te quiere y de muchos, muchos gatitos.\n\nY que este cielito te lo recuerde aunque no sea tu cumpleaños.' },
+    { id: 'cazadora', emoji: '🔴', nombre: 'La gran cazadora',
+      pista: 'Un michi de verdad no descansa hasta atrapar veinte puntitos.',
+      titulo: '¡El michi está orgullosísimo!',
+      texto: 'Alondra:\n\n¡Veinte puntitos! El michi ya está cansado, feliz y pidiendo croquetas. 😹\n\nSi tuviste la paciencia para jugar hasta aquí, también la tienes para todo lo que te propongas. Paso a pasito, puntito a puntito.\n\nGracias por jugar con él.' },
+    { id: 'dormilon', emoji: '😴', nombre: 'El gatito dormilón',
+      pista: 'Al gatito que duerme hasta el final no se le toca: se le acaricia sin soltar.',
+      titulo: 'Prrrrrr… lo dejaste ronroneando',
+      texto: 'Alondra:\n\nEl gatito naranja casi nunca se despierta, pero contigo ronroneó. 🐱\n\nA veces lo más bonito está al final, donde casi nadie mira. Ojalá siempre te tomes el tiempo de mirar con calma, como hiciste ahora.\n\nY que descanses tan rico como él.' },
+    { id: 'final', emoji: '👑', nombre: 'El secreto final',
+      pista: 'Solo se abre cuando todos los demás ya están en tu libro.',
+      titulo: '¡Encontraste TODOS los secretos! 👑',
+      texto: 'Alondra:\n\nNo puedo creerlo: encontraste todos los secretos del cielito. 👑✨\n\nEso dice mucho de ti: eres curiosa, paciente y no te rindes. Son cualidades preciosas, no las pierdas nunca.\n\nGracias por recorrer cada rincón de esto que hice con tanto cariño. Ojalá te haya sacado muchas sonrisas.\n\nP. D. Ahora eres oficialmente la guardiana del cielito. 🐾' }
+  ],
 
   // Fechas especiales para la cuenta regresiva (mes: 1-12).
   // Se muestra la más cercana.
@@ -580,8 +692,55 @@ const CONFIG = {
 /* ================================================================ */
 
   const $ = (id) => document.getElementById(id);
-  const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch (_) { return def; } };
-  const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+
+  /* ---------- Guardado ----------
+     Usa localStorage; si el navegador no lo deja, usa cookies; y si tampoco,
+     memoria (y avisa). Todas las claves empiezan con "alondra-". */
+  const PREFIX = 'alondra-';
+  let LS = null;
+  try { localStorage.setItem('__cielito', '1'); localStorage.removeItem('__cielito'); LS = localStorage; } catch (_) {}
+  const mem = {};
+  const cookieGet = (k) => {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + k.replace(/[-]/g, '\\-') + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  };
+  const cookieSet = (k, v) => { try { document.cookie = `${k}=${encodeURIComponent(v)};max-age=31536000;path=/;SameSite=Lax`; } catch (_) {} };
+  let canCookie = false;
+  if (!LS) { cookieSet('__cielito', '1'); canCookie = cookieGet('__cielito') === '1'; }
+  const getRaw = (k) => {
+    if (LS) { try { return LS.getItem(k); } catch (_) {} }
+    if (k in mem) return mem[k];
+    return canCookie ? cookieGet(k) : null;
+  };
+  let lastSave = null;
+  const setRaw = (k, v) => {
+    if (LS) { try { LS.setItem(k, v); lastSave = new Date(); updateSaveNote(); return; } catch (_) {} }
+    mem[k] = v;
+    if (canCookie) cookieSet(k, v);
+    lastSave = new Date(); updateSaveNote();
+  };
+  const allKeys = () => {
+    if (LS) { try { return Object.keys(LS).filter((k) => k.startsWith(PREFIX)); } catch (_) {} }
+    const ks = new Set(Object.keys(mem).filter((k) => k.startsWith(PREFIX)));
+    if (canCookie) document.cookie.split('; ').forEach((c) => { const k = c.split('=')[0]; if (k.startsWith(PREFIX)) ks.add(k); });
+    return [...ks];
+  };
+  const load = (k, def) => { try { const v = JSON.parse(getRaw(k)); return v ?? def; } catch (_) { return def; } };
+  const store = (k, v) => { try { setRaw(k, JSON.stringify(v)); } catch (_) {} };
+  function updateSaveNote() {
+    const el = $('save-text'); if (!el) return;
+    const box = $('save-ok');
+    if (!LS && !canCookie) {
+      box.classList.add('warn'); box.firstElementChild.textContent = '⚠️';
+      el.textContent = 'Este navegador no deja guardar. Ábrelo en Chrome o Safari normal (no en modo incógnito ni dentro de otra app).';
+      return;
+    }
+    el.textContent = lastSave
+      ? `Guardado ✓ a las ${lastSave.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}`
+      : 'Todo se guarda solito en este dispositivo.';
+  }
+  // Pide al navegador que no borre los datos para liberar espacio.
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (_) {}
   const dkey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = new Date();
@@ -658,19 +817,111 @@ const CONFIG = {
   const MEOWS = ['¡Miau! 💗', 'Purr purr…', '¿Ya me extrañabas?', '5 minutitos más…', '¡Hola, Alondra!', 'Te quiero mucho 🐾', '*bosteza* 🥱', '¿Hay croquetas?'];
   const mascot = document.querySelector('.mascot');
   let napTimer = 0;
-  /* 🥚 Easter egg: 7 toques seguidos al gatito de la luna = carta secreta */
-  const EGG_TAPS = 7;
-  const EGG_HINTS = { 3: '¿Mmm? Sigue… 👀', 4: 'Prr… ¿quieres saber algo?', 5: '¡Ya casi! 🤫', 6: '¡Una más!' };
-  let taps = 0, tapTimer = 0;
-  function openEgg() {
-    store('alondra-carta', true);
-    $('egg-text').textContent = CONFIG.carta;
-    $('egg-sign').textContent = CONFIG.firma;
+  /* ================= 🥚 SECRETOS ================= */
+  const SECRETS = CONFIG.secretos;
+  SECRETS.find((s) => s.id === 'luna').texto = CONFIG.carta;
+  let found = load('alondra-secretos', []);
+  if (!Array.isArray(found)) found = [];
+  found = found.filter((id) => SECRETS.some((s) => s.id === id));
+  // Compatibilidad: si ya había abierto la carta en la versión anterior
+  if (load('alondra-carta', false) === true && !found.includes('luna')) { found.push('luna'); store('alondra-secretos', found); }
+
+  const eggQueue = [];
+  let eggIsNew = false;
+  function drawBook() {
+    $('letter-sec').hidden = found.length === 0;
+    $('sec-count').textContent = `${found.length}/${SECRETS.length}`;
+    $('sec-text').textContent = found.length >= SECRETS.length
+      ? '¡Encontraste todos los secretos! Eres la guardiana del cielito 👑'
+      : found.length === 1 ? 'secreto encontrado. Hay más escondidos…' : 'secretos encontrados. Sigue buscando…';
+    const ul = $('secrets'); ul.replaceChildren();
+    SECRETS.forEach((s) => {
+      const has = found.includes(s.id);
+      const li = document.createElement('li');
+      li.className = 'sec ' + (has ? 'found' : 'lock');
+      li.innerHTML = `<span class="se" aria-hidden="true">${has ? s.emoji : '🔒'}</span><span class="sx"><b></b><small></small></span>`;
+      li.querySelector('b').textContent = has ? s.nombre : '? ? ?';
+      li.querySelector('small').textContent = has ? 'Toca para volver a leer 💌' : s.pista;
+      if (has) {
+        li.tabIndex = 0; li.setAttribute('role', 'button');
+        let longDone = false;
+        li.addEventListener('click', () => { if (longDone) { longDone = false; return; } openEgg(s.id, false); });
+        li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEgg(s.id, false); } });
+        // 💗 Carta sorpresa: mantener presionado "El secreto final" (solo con los 7 encontrados)
+        if (s.id === 'final') {
+          let t = 0;
+          const stop = () => { clearTimeout(t); li.classList.remove('holding'); };
+          li.addEventListener('pointerdown', () => {
+            if (found.length < SECRETS.length) return;
+            longDone = false;
+            t = setTimeout(() => {
+              t = 0;
+              li.classList.remove('holding');
+              longDone = true;
+              unlockSorpresa();
+            }, 3000);
+            setTimeout(() => { if (t) li.classList.add('holding'); }, 900);
+          });
+          ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => li.addEventListener(ev, stop));
+          li.addEventListener('contextmenu', (e) => e.preventDefault());
+        }
+      }
+      ul.appendChild(li);
+    });
+    if (sorpresa) {
+      const li = document.createElement('li');
+      li.className = 'sec found heart';
+      li.tabIndex = 0; li.setAttribute('role', 'button');
+      li.innerHTML = `<span class="se" aria-hidden="true">${SPECIAL.emoji}</span><span class="sx"><b></b><small>Toca para volver a leer 💗</small></span>`;
+      li.querySelector('b').textContent = SPECIAL.nombre;
+      li.addEventListener('click', () => openEgg(SPECIAL.id, false));
+      li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEgg(SPECIAL.id, false); } });
+      ul.appendChild(li);
+    }
+  }
+  /* 💗 Secreto oculto: no aparece en el libro ni en el conteo hasta encontrarlo */
+  const SPECIAL = { id: 'corazon', emoji: '💗', nombre: 'Lo que no te había dicho', titulo: 'Este secreto no tenía pista…', texto: CONFIG.declaracion, firma: CONFIG.firmaDeclaracion };
+  let sorpresa = load('alondra-sorpresa', false) === true;
+  function unlockSorpresa() {
+    if (sorpresa) { openEgg(SPECIAL.id, false); return; }
+    sorpresa = true;
+    store('alondra-sorpresa', true);
+    drawBook();
+    openEgg(SPECIAL.id, true);
+  }
+  if (new URLSearchParams(location.search).get('sorpresa') === '1') setTimeout(unlockSorpresa, reduce ? 300 : 2500);
+  function unlock(id) {
+    if (found.includes(id)) return false;
+    found.push(id);
+    if (id === 'luna') store('alondra-carta', true);
+    const others = SECRETS.filter((s) => s.id !== 'final');
+    const finalNow = !found.includes('final') && others.every((s) => found.includes(s.id));
+    if (finalNow) found.push('final');
+    store('alondra-secretos', found);
+    drawBook();
+    eggQueue.push(id);
+    if (finalNow) eggQueue.push('final');
+    if ($('egg').hidden) nextEgg();
+    return true;
+  }
+  function nextEgg() { const id = eggQueue.shift(); if (id) openEgg(id, true); }
+  function openEgg(id, isNew) {
+    const s = id === SPECIAL.id ? SPECIAL : SECRETS.find((x) => x.id === id);
+    if (!s) return;
+    eggIsNew = isNew;
+    $('egg-kick').textContent = isNew
+      ? (id === SPECIAL.id ? '💗 Encontraste el secreto más escondido 💗' : id === 'final' ? '👑 ¡SECRETO FINAL! 👑' : '🐾 ¡Encontraste un secreto! 🐾')
+      : `${s.emoji} ${s.nombre}`;
+    $('egg-title').textContent = s.titulo;
+    $('egg-text').textContent = s.texto;
+    $('egg-sign').textContent = s.firma || CONFIG.firma;
     $('egg-env').hidden = false;
     $('egg-letter').hidden = true;
     $('egg-close').hidden = true;
+    $('egg-close').textContent = isNew ? 'Guardar en mi libro de secretos 📖' : 'Cerrar 💌';
     $('egg').hidden = false;
-    for (let i = 0; i < 4; i++) setTimeout(() => sparkle(innerWidth * (.2 + Math.random() * .6), innerHeight * (.2 + Math.random() * .5), 14), i * 250);
+    $('egg-env').focus({ preventScroll: true });
+    if (isNew) for (let i = 0; i < 4; i++) setTimeout(() => sparkle(innerWidth * (.2 + Math.random() * .6), innerHeight * (.2 + Math.random() * .5), 14), i * 250);
   }
   $('egg-env').addEventListener('click', (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -681,13 +932,23 @@ const CONFIG = {
   });
   $('egg-close').addEventListener('click', () => {
     $('egg').hidden = true;
-    $('letter-sec').hidden = false;
+    if (eggQueue.length) { setTimeout(nextEgg, 450); return; }
+    if (!eggIsNew) return;
     document.documentElement.style.scrollBehavior = 'auto';
     $('letter-sec').scrollIntoView({ block: 'center' });
     document.documentElement.style.scrollBehavior = '';
   });
-  if (load('alondra-carta', false) === true) $('letter-sec').hidden = false;
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('egg').hidden) $('egg-close').click(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || $('egg').hidden) return;
+    if ($('egg-close').hidden) $('egg-env').click();
+    $('egg-close').click();
+  });
+  drawBook();
+
+  /* Secreto "luna": 9 toques seguidos al gatito de la luna (sin pistas obvias) */
+  const EGG_TAPS = 9;
+  const EGG_HINTS = { 7: 'Mrr…? 👀', 8: '…' };
+  let taps = 0, tapTimer = 0;
 
   mascot.addEventListener('click', () => {
     $('eyes-closed').style.display = 'none';
@@ -696,12 +957,13 @@ const CONFIG = {
     const b = $('bubble');
     taps++;
     clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => { taps = 0; }, 2500);
+    tapTimer = setTimeout(() => { taps = 0; }, 1300);
     if (taps >= EGG_TAPS) {
       taps = 0;
-      b.textContent = '¡Encontraste mi secreto! 💌';
+      const nuevo = !found.includes('luna');
+      b.textContent = nuevo ? '¡Encontraste mi secreto! 💌' : 'Ya conoces mi secreto 💌';
       b.classList.add('show');
-      setTimeout(openEgg, 700);
+      setTimeout(() => (nuevo ? unlock('luna') : openEgg('luna', false)), 700);
     } else if (EGG_HINTS[taps]) {
       b.textContent = EGG_HINTS[taps];
       mascot.classList.add('tease');
@@ -794,6 +1056,7 @@ const CONFIG = {
   const play = $('play'), chaser = $('chaser');
   chaser.appendChild($('walker').querySelector('svg').cloneNode(true));
   let runTimer = 0, dotEl = null;
+  let cazas = +load('alondra-cazas', 0) || 0;
   play.addEventListener('click', (e) => {
     e.stopPropagation();
     const r = play.getBoundingClientRect();
@@ -823,6 +1086,8 @@ const CONFIG = {
       play.appendChild(s);
       setTimeout(() => s.remove(), 1500);
       mimos++; store('alondra-mimos', mimos); drawMimos();
+      cazas++; store('alondra-cazas', cazas);
+      if (cazas >= 20) unlock('cazadora');
     }, reduce ? 0 : 1000);
   });
 
@@ -845,7 +1110,10 @@ const CONFIG = {
     panels.forEach((p) => io.observe(p));
   } else panels.forEach((p) => p.classList.add('in'));
   // Cuando se desbloquea la carta, la tarjeta ya debe verse
-  new MutationObserver(() => { if (!$('letter-sec').hidden) $('letter-sec').classList.add('in'); }).observe($('letter-sec'), { attributes: true });
+  const bookSec = $('letter-sec');
+  const showBook = () => { if (!bookSec.hidden && !bookSec.classList.contains('in')) bookSec.classList.add('in'); };
+  new MutationObserver(showBook).observe(bookSec, { attributes: true, attributeFilter: ['hidden'] });
+  showBook();
 
   /* Pantalla de bienvenida */
   const splash = $('splash');
@@ -920,7 +1188,7 @@ const CONFIG = {
 
   /* Gatito que cruza la pantalla de vez en cuando */
   const walker = $('walker');
-  const WALK_SAYS = ['Psst… el gatito de la luna guarda un secreto 🤫', 'Dicen que si lo despiertas muchas veces… 👀', '¡Miau! 💗','Solo voy pasando…', '¡Hola, Alondra!', 'Busco croquetas 🐟', 'Prrr 🐾'];
+  const WALK_SAYS = ['Dicen que la luna cuenta vidas… 🌙', 'Este cielito tiene más rincones de los que parece 👀', '¡Miau! 💗', 'Solo voy pasando…', '¡Hola, Alondra!', 'Busco croquetas 🐟', 'Prrr 🐾', 'A veces una estrella se cae y nadie la atrapa ✨', 'Yo no sé nada de secretos… 🤐', '¡Miau! 💗', 'Prrr 🐾'];
   function walk() {
     walker.classList.remove('go', 'stop'); void walker.offsetWidth; walker.classList.add('go');
   }
@@ -938,6 +1206,51 @@ const CONFIG = {
     setTimeout(() => walker.classList.remove('stop'), 2000);
   });
   if (!reduce) setTimeout(walk, 4000);
+
+  /* Secreto "fugaz": una estrella dorada cruza la pantalla de vez en cuando */
+  const gold = $('gold-star');
+  let goldTimer = 0;
+  function goldPass() {
+    if (document.hidden || !$('egg').hidden) { scheduleGold(); return; }
+    gold.classList.remove('go', 'still');
+    const fromRight = innerWidth * (.55 + Math.random() * .4);
+    gold.style.left = fromRight + 'px';
+    gold.style.top = (innerHeight * (.08 + Math.random() * .3)) + 'px';
+    gold.style.setProperty('--gx', `-${fromRight * (.6 + Math.random() * .3)}px`);
+    gold.style.setProperty('--gy', `${innerHeight * (.2 + Math.random() * .25)}px`);
+    void gold.offsetWidth;
+    if (reduce) { gold.classList.add('still'); goldTimer = setTimeout(() => { gold.classList.remove('still'); scheduleGold(); }, 4000); }
+    else gold.classList.add('go');
+  }
+  function scheduleGold() { clearTimeout(goldTimer); goldTimer = setTimeout(goldPass, 40000 + Math.random() * 70000); }
+  gold.addEventListener('animationend', (e) => { if (e.animationName === 'goldfly') { gold.classList.remove('go'); scheduleGold(); } });
+  gold.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sparkle(e.clientX, e.clientY, 20);
+    gold.classList.remove('go', 'still');
+    clearTimeout(goldTimer);
+    if (!unlock('fugaz')) cheer('¡Otra estrellita atrapada! 🌟', 'gris');
+    scheduleGold();
+  });
+  scheduleGold();
+
+  /* Secreto "dormilón": mantener presionado el gatito del final */
+  const footCat = $('foot-cat');
+  let holdTimer = 0;
+  const stopHold = () => { clearTimeout(holdTimer); footCat.classList.remove('holding'); };
+  footCat.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    footCat.classList.add('holding');
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      stopHold();
+      const r = footCat.getBoundingClientRect();
+      sparkle(r.left + r.width / 2, r.top, 16);
+      if (!unlock('dormilon')) cheer('Prrrrr… 😴', 'naranja');
+    }, 3000);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => footCat.addEventListener(ev, stopHold));
+  footCat.addEventListener('contextmenu', (e) => e.preventDefault());
 
   /* Visitas seguidas */
   const vis = load('alondra-visitas', { last: '', streak: 0, total: 0 });
@@ -1062,17 +1375,6 @@ const CONFIG = {
       : `<span class="e" aria-hidden="true">${best.emoji}</span><p>Faltan <b>${best.dias}</b> ${best.dias === 1 ? 'día' : 'días'}<br>para ${best.nombre}</p>`;
   })();
 
-  /* Cartita escondida */
-  $('secret-text').textContent = CONFIG.carta;
-  $('secret-sign').textContent = CONFIG.firma;
-  $('envelope').addEventListener('click', (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    sparkle(r.left + r.width / 2, r.top + r.height / 2, 20);
-    e.currentTarget.hidden = true;
-    e.currentTarget.setAttribute('aria-expanded', 'true');
-    $('secret').hidden = false;
-  });
-
   /* Mensajes del día */
   const MSGS = [
     'Hoy mereces algo bonito, aunque sea pequeño.', 'Eres más valiosa de lo que a veces recuerdas.',
@@ -1094,11 +1396,13 @@ const CONFIG = {
     'Eres tan bonita como un gatito tomando el sol. ☀️', 'Mereces tantos mimos como un gatito ronroneando. 😻'
   ];
   const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
-  let mi = doy % MSGS.length;
+  const savedMsg = load('alondra-mensaje', null);
+  let mi = savedMsg && savedMsg.dia === today && MSGS[savedMsg.i] ? savedMsg.i : doy % MSGS.length;
   const msgEl = $('msg');
   const showMsg = (anim) => {
     msgEl.textContent = MSGS[mi];
     $('sign').textContent = `— mensajito ${mi + 1} de ${MSGS.length}`;
+    if (anim) store('alondra-mensaje', { dia: today, i: mi });
   };
   showMsg(false);
   $('other').addEventListener('click', (e) => {
@@ -1132,7 +1436,10 @@ const CONFIG = {
     ['Oct', '🎃', '#ffa05a', '#c3a6ff', 'octubre'], ['Nov', '🌙', '#a6b8ff', '#ff9ec8', 'noviembre'], ['Dic', '🎄', '#9be7b8', '#ff9ec8', 'diciembre']
   ];
   const wrap = $('months');
-  function setMonth(i) {
+  const MONTH_CODE = [1, 8, 9]; // Feb → Sep → Oct  (2, 9 y octubre: 29 de octubre)
+  let monthSeq = [];
+  function setMonth(i, save) {
+    if (save) store('alondra-mes', { mes: now.getMonth(), elegido: i });
     root.setProperty('--a', MONTHS[i][2]);
     root.setProperty('--b', MONTHS[i][3]);
     wrap.querySelectorAll('.mo').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
@@ -1150,13 +1457,18 @@ const CONFIG = {
     b.style.setProperty('--c2', m[3]);
     b.innerHTML = `<span aria-hidden="true">${m[1]}</span>${m[0]}<i aria-hidden="true"></i>`;
     b.addEventListener('click', (e) => {
-      setMonth(i);
+      setMonth(i, true);
       const r = e.currentTarget.getBoundingClientRect();
       sparkle(r.left + r.width / 2, r.top + r.height / 2, 6);
+      monthSeq.push(i);
+      if (monthSeq.length > MONTH_CODE.length) monthSeq.shift();
+      if (monthSeq.join() === MONTH_CODE.join()) { monthSeq = []; if (!unlock('fecha')) cheer('¡Tu fecha! 🎂', 'lila'); }
     });
     wrap.appendChild(b);
   });
-  setMonth(now.getMonth());
+  // El color elegido se recuerda durante el mes; al cambiar de mes vuelve al del mes actual.
+  const savedMonth = load('alondra-mes', null);
+  setMonth(savedMonth && savedMonth.mes === now.getMonth() && MONTHS[savedMonth.elegido] ? savedMonth.elegido : now.getMonth(), false);
 
   /* Frasquito de deseos
      IMPORTANTE: misma clave y mismo formato que la versión anterior
@@ -1164,11 +1476,10 @@ const CONFIG = {
   const KEY = 'alondra-deseos';
   const list = $('wishes'), input = $('wish-in'), empty = $('empty');
   let wishes = [];
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY));
-    if (Array.isArray(raw)) wishes = raw.filter((w) => w && typeof w.t === 'string');
-  } catch (_) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(wishes)); } catch (_) {} };
+  const raw = load(KEY, []);
+  if (Array.isArray(raw)) wishes = raw.filter((w) => w && typeof w.t === 'string');
+  const save = () => store(KEY, wishes);
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
 
   const jar = $('jar');
   function drawJar() {
@@ -1241,6 +1552,13 @@ const CONFIG = {
   function addWish() {
     const v = input.value.trim();
     if (!v) { input.focus(); return; }
+    if (norm(v) === norm(CONFIG.palabra)) {
+      input.value = '';
+      const r = $('wish-add').getBoundingClientRect();
+      sparkle(r.left + r.width / 2, r.top + r.height / 2, 16);
+      if (!unlock('palabra')) cheer('¡Ese soy yo! 😄', 'naranja');
+      return;
+    }
     wishes.unshift({ t: v, d: false });
     input.value = '';
     save(); render();
@@ -1250,6 +1568,44 @@ const CONFIG = {
   $('wish-add').addEventListener('click', addWish);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') addWish(); });
   render();
+
+  /* Copia de respaldo: todo lo guardado en un código para pasarlo a otro dispositivo */
+  const bkMsg = (t) => { $('bk-msg').textContent = t; };
+  const makeCode = () => {
+    const data = {};
+    allKeys().forEach((k) => { const v = getRaw(k); if (v != null) data[k] = v; });
+    return 'CIELITO1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  };
+  $('bk-copy').addEventListener('click', async () => {
+    const code = makeCode();
+    $('bk-box').hidden = false;
+    $('bk-text').value = code;
+    let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (_) {}
+    if (!ok) { $('bk-text').focus(); $('bk-text').select(); try { ok = document.execCommand('copy'); } catch (_) {} }
+    bkMsg(ok ? '¡Código copiado! Guárdalo en tus notas o mándatelo por chat 📋' : 'Selecciona el código de arriba y cópialo 📋');
+  });
+  $('bk-open').addEventListener('click', () => {
+    $('bk-box').hidden = false;
+    $('bk-text').value = '';
+    $('bk-text').focus();
+    bkMsg('Pega tu código y toca "Restaurar mi cielito"');
+  });
+  $('bk-load').addEventListener('click', () => {
+    const txt = $('bk-text').value.trim().replace(/\s+/g, '');
+    try {
+      if (!txt.startsWith('CIELITO1:')) throw 0;
+      const data = JSON.parse(decodeURIComponent(escape(atob(txt.slice(9)))));
+      const keys = Object.keys(data).filter((k) => k.startsWith(PREFIX) && typeof data[k] === 'string');
+      if (!keys.length) throw 0;
+      keys.forEach((k) => setRaw(k, data[k]));
+      bkMsg('¡Listo! Tu cielito volvió ✨ Recargando…');
+      setTimeout(() => location.reload(), 1200);
+    } catch (_) {
+      bkMsg('Mmm, ese código no funciona. Revisa que esté completo 🙀');
+    }
+  });
+  updateSaveNote();
 })();
 </script>
 </body>
