@@ -8,7 +8,8 @@
 <title>El cielito de Alondra ☁️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 @property --a{syntax:'<color>';inherits:true;initial-value:#8fd3ff}
 @property --b{syntax:'<color>';inherits:true;initial-value:#ff9ec8}
@@ -287,7 +288,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 .wish.out{animation:out .32s ease forwards}
 
 /* Pantalla de bienvenida */
-.splash{position:fixed;inset:0;z-index:70;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(circle at 50% 45%,#2a2560,#0b1028 70%);clip-path:circle(150% at 50% 45%);transition:clip-path .9s cubic-bezier(.7,0,.3,1)}
+.splash{position:fixed;inset:0;z-index:70;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(circle at 50% 45%,#2a2560,#0b1028 70%);clip-path:circle(150% at 50% 45%);transition:clip-path .7s cubic-bezier(.7,0,.3,1)}
 .splash.out{clip-path:circle(0% at 50% 45%)}
 .splash svg{width:120px;animation:hop 1s ease-in-out infinite}
 .splash p{margin:0;color:var(--cream);font-family:var(--hand);font-size:1.8rem}
@@ -349,6 +350,10 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 .sec.heart{border-color:rgba(255,127,176,.55);background:linear-gradient(90deg,rgba(255,127,176,.2),rgba(255,255,255,.03))}
 .sec.heart .se{background:rgba(255,127,176,.35);box-shadow:0 0 16px rgba(255,127,176,.6)}
 .sec.found .se{background:color-mix(in srgb,var(--gold) 30%,transparent);box-shadow:0 0 14px rgba(255,217,138,.45)}
+.sec.lock{cursor:pointer}
+.sec .p2{display:block;margin-top:4px;color:var(--cream);font-family:var(--body);font-size:.82rem;line-height:1.35}
+.sec .p2[hidden]{display:none}
+.sec-sep{margin:8px 0 0;text-align:center;color:var(--b);font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 
 /* Guardado y respaldo */
 .save-ok{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:16px;background:rgba(155,231,184,.1);border:1px solid rgba(155,231,184,.3);color:var(--ink);font-size:.9rem}
@@ -653,32 +658,84 @@ const CONFIG = {
   secretos: [
     { id: 'luna', emoji: '🌙', nombre: 'La carta de la luna',
       pista: 'Un gato tiene siete vidas… el de la luna pide dos más.',
+      pista2: 'Toca al gatito de la luna muchas veces seguidas, rapidito y sin parar.',
       titulo: 'El gatito de la luna te guardaba esto', texto: null },
     { id: 'fugaz', emoji: '🌟', nombre: 'La estrella atrapada',
       pista: 'No todas las estrellas son de adorno. Algunas son doradas y pasan sin avisar.',
+      pista2: 'Deja el cielito abierto un ratito: cada uno o dos minutos cruza una estrella dorada. ¡Tócala!',
       titulo: '¡Atrapaste una estrella fugaz!',
       texto: 'Alondra:\n\nDicen que cuando ves una estrella fugaz tienes que pedir un deseo. Tú hiciste algo mejor: la atrapaste. 🌟\n\nAsí que este deseo es tuyo para siempre. Guárdalo en tu frasquito, piénsalo bonito y no se lo cuentes a nadie (bueno, al gatito sí).\n\nOjalá todo lo que persigues llegue tan rápido como esa estrellita.' },
     { id: 'palabra', emoji: '🔑', nombre: 'La palabra mágica',
       pista: 'El frasquito reconoce el apodo de quien hizo este cielito.',
+      pista2: 'Escribe en el frasquito de deseos el apodo de quien hizo esta página (mira hasta abajo 👀).',
       titulo: 'El frasquito conoce esa palabra 🫙',
       texto: 'Alondra:\n\nSí, ese es mi apodo, y sí, lo escondí aquí a propósito. 😄\n\nEste cielito lo hice pensando en que tuvieras un rinconcito tuyo: para tus deseos, tus días buenos y también los no tan buenos.\n\nGracias por darte el tiempo de explorarlo. Significa mucho que llegues hasta aquí.' },
     { id: 'fecha', emoji: '🎂', nombre: 'Los colores de tu día',
       pista: 'Pinta el cielo con los números de tu cumpleaños: primero el día, cifra por cifra, y luego el mes.',
+      pista2: 'En “Colores del año” toca tres meses seguidos: el mes 2, el mes 9 y el mes de tu cumpleaños.',
       titulo: '¡Pintaste el cielo con tu fecha!',
       texto: 'Alondra:\n\nEl 29 de octubre no es un día cualquiera: es el día en que llegó al mundo alguien que lo hace más bonito. 🎂\n\nQue cada año que cumplas venga lleno de risas, de pastelito, de gente que te quiere y de muchos, muchos gatitos.\n\nY que este cielito te lo recuerde aunque no sea tu cumpleaños.' },
     { id: 'cazadora', emoji: '🔴', nombre: 'La gran cazadora',
       pista: 'Un michi de verdad no descansa hasta atrapar veinte puntitos.',
+      pista2: 'En el Rincón gatuno, toca para que el michi persiga el puntito rojo. Se van sumando aunque cierres la página.',
       titulo: '¡El michi está orgullosísimo!',
       texto: 'Alondra:\n\n¡Veinte puntitos! El michi ya está cansado, feliz y pidiendo croquetas. 😹\n\nSi tuviste la paciencia para jugar hasta aquí, también la tienes para todo lo que te propongas. Paso a pasito, puntito a puntito.\n\nGracias por jugar con él.' },
     { id: 'dormilon', emoji: '😴', nombre: 'El gatito dormilón',
       pista: 'Al gatito que duerme hasta el final no se le toca: se le acaricia sin soltar.',
+      pista2: 'Baja hasta el final y deja el dedo 3 segundos sobre el gatito naranja dormido.',
       titulo: 'Prrrrrr… lo dejaste ronroneando',
       texto: 'Alondra:\n\nEl gatito naranja casi nunca se despierta, pero contigo ronroneó. 🐱\n\nA veces lo más bonito está al final, donde casi nadie mira. Ojalá siempre te tomes el tiempo de mirar con calma, como hiciste ahora.\n\nY que descanses tan rico como él.' },
     { id: 'final', emoji: '👑', nombre: 'El secreto final',
-      pista: 'Solo se abre cuando todos los demás ya están en tu libro.',
+      pista: 'Solo se abre cuando los seis de arriba ya están en tu libro.',
+      pista2: 'No hay que hacer nada especial: aparece solito al encontrar los otros seis primeros secretos.',
       titulo: '¡Encontraste TODOS los secretos! 👑',
       texto: 'Alondra:\n\nNo puedo creerlo: encontraste todos los secretos del cielito. 👑✨\n\nEso dice mucho de ti: eres curiosa, paciente y no te rindes. Son cualidades preciosas, no las pierdas nunca.\n\nGracias por recorrer cada rincón de esto que hice con tanto cariño. Ojalá te haya sacado muchas sonrisas.\n\nP. D. Ahora eres oficialmente la guardiana del cielito. 🐾' }
   ],
+
+  /* ✨ RETOS NUEVOS (se suman al libro, debajo de los primeros).
+     - pista: la pista misteriosa.  - pista2: pista extra que sale al tocar el renglón bloqueado
+       (pon pista2: '' si no quieres dar pista extra).
+     Cómo se encuentra cada uno (no se lo digas 🤫):
+       mimos       → llegar a 100 mimos (tocando gatitos, contando los que ya tenía)
+       racha       → visitar el cielito 7 días seguidos
+       lluvia      → atrapar 10 gatitos de una misma "Lluvia de gatitos"
+       asomados    → tocar a cada uno de los gatitos que se asoman por las tarjetas
+       madrugadora → abrir el cielito al amanecer (de 5:00 a 7:59 de la mañana) */
+  retosNuevos: [
+    { id: 'mimos', emoji: '😻', nombre: 'Cien mimos',
+      pista: 'Los michis de este cielo cuentan cada caricia… y celebran las cifras redondas.',
+      pista2: 'Llega a 100 mimos tocando gatitos (cualquier gatito cuenta, y los que ya diste también).',
+      titulo: '¡Cien mimos! Los michis están felices',
+      texto: 'Alondra:\n\n¡Ya van cien mimos! 😻 Los gatitos del cielito hicieron una junta y decidieron que eres su persona favorita.\n\nGracias por consentirlos tanto. Ojalá a ti también te lleguen muchos mimos, de esos que hacen que el día se sienta más ligero.\n\nPrrr… (eso significa “gracias” en gatuno). 🐾' },
+    { id: 'racha', emoji: '📅', nombre: 'Siete lunas seguidas',
+      pista: 'El cielito recuerda quién vuelve noche tras noche… siete veces sin faltar.',
+      pista2: 'Visita tu cielito 7 días seguidos (mira el contador debajo de tu nombre).',
+      titulo: '¡Siete días seguidos! 🌙',
+      texto: 'Alondra:\n\nSiete días seguidos visitando tu cielito. 🌙 Eso es constancia, y la constancia es un superpoder.\n\nMe hace muy feliz que este rinconcito sea parte de tus días. Aquí va a estar siempre, esperándote con un mensajito nuevo.\n\nY el gatito de la luna dice que ya te guarda tu lugar. 🐱' },
+    { id: 'lluvia', emoji: '☔', nombre: 'Atrapa-gatitos',
+      pista: 'Cuando el cielo llueve michis, no todos tienen que llegar al suelo.',
+      pista2: 'Toca “Lluvia de gatitos” y atrapa 10 gatitos de esa lluvia antes de que caigan.',
+      titulo: '¡Ningún michi tocó el suelo!',
+      texto: 'Alondra:\n\n¡Diez gatitos rescatados! ☔🐱 Tienes reflejos de gato.\n\nAsí como atrapaste a esos michis, ojalá atrapes cada oportunidad bonita que te caiga del cielo.\n\nLos gatitos rescatados te mandan un besito con la nariz. 😽' },
+    { id: 'asomados', emoji: '👀', nombre: 'Todos los curiosos',
+      pista: 'Algunos michis se asoman por las tarjetas. Ninguno quiere quedarse sin saludo.',
+      pista2: 'Toca a cada uno de los gatitos que se asoman por arriba de las tarjetas (son siete).',
+      titulo: '¡Saludaste a todos los curiosos!',
+      texto: 'Alondra:\n\nLos siete gatitos que se asoman por las tarjetas ya te conocen. 👀 Estaban esperando que alguien los saludara a todos.\n\nA veces las cosas más tiernas están en las orillas, medio escondidas. Gracias por fijarte en los detalles: eso dice mucho de ti.\n\nAhora todos te van a seguir con la mirada. 🐾' },
+    { id: 'madrugadora', emoji: '🌅', nombre: 'La madrugadora',
+      pista: 'Hay un secreto que solo despierta cuando el cielo se pinta de rosa.',
+      pista2: 'Abre tu cielito al amanecer: entre las 5 y las 8 de la mañana.',
+      titulo: 'Buenos días, madrugadora 🌅',
+      texto: 'Alondra:\n\nEl cielito se pone de colores al amanecer, y hoy lo viste. 🌅\n\nQue este día empiece bonito, con calma, con un tecito o un cafecito, y con la certeza de que algo bueno te espera.\n\nEl gatito de la luna ya se va a dormir, pero te dejó este mensajito antes. 🌙' }
+  ],
+
+  /* 📊 CONTADOR DE VISITAS (GoatCounter, gratis).
+     1) Crea una cuenta en https://www.goatcounter.com y elige un código, por ejemplo "cielito".
+     2) Escribe ese código aquí abajo: contador: 'cielito'
+     3) Ve tus visitas en https://cielito.goatcounter.com
+     Para que NO se cuenten tus propias visitas, abre una vez en tus dispositivos
+     el enlace terminado en  ?yo=1   (con ?yo=0 lo vuelves a activar). */
+  contador: '',
 
   // Fechas especiales para la cuenta regresiva (mes: 1-12).
   // Se muestra la más cercana.
@@ -747,7 +804,8 @@ const CONFIG = {
 
   /* Estrellas y estrellas fugaces */
   const sky = $('sky');
-  for (let i = 0; i < 90; i++) {
+  const STAR_N = innerWidth < 600 ? 55 : 90;
+  for (let i = 0; i < STAR_N; i++) {
     const s = document.createElement('i');
     const r = Math.random();
     s.className = 'star' + (r < .15 ? ' warm' : r < .3 ? ' cool' : '');
@@ -818,7 +876,10 @@ const CONFIG = {
   const mascot = document.querySelector('.mascot');
   let napTimer = 0;
   /* ================= 🥚 SECRETOS ================= */
-  const SECRETS = CONFIG.secretos;
+  const SECRETS = [...CONFIG.secretos, ...(CONFIG.retosNuevos || [])];
+  // "El secreto final" se gana con los 6 primeros secretos, como siempre.
+  const BASE = CONFIG.secretos.filter((s) => s.id !== 'final');
+  const FIRST_NEW = (CONFIG.retosNuevos || [])[0];
   SECRETS.find((s) => s.id === 'luna').texto = CONFIG.carta;
   let found = load('alondra-secretos', []);
   if (!Array.isArray(found)) found = [];
@@ -837,22 +898,36 @@ const CONFIG = {
     const ul = $('secrets'); ul.replaceChildren();
     SECRETS.forEach((s) => {
       const has = found.includes(s.id);
+      if (s === FIRST_NEW) {
+        const sep = document.createElement('li');
+        sep.className = 'sec-sep'; sep.textContent = '✨ Nuevos retos ✨';
+        ul.appendChild(sep);
+      }
       const li = document.createElement('li');
       li.className = 'sec ' + (has ? 'found' : 'lock');
       li.innerHTML = `<span class="se" aria-hidden="true">${has ? s.emoji : '🔒'}</span><span class="sx"><b></b><small></small></span>`;
       li.querySelector('b').textContent = has ? s.nombre : '? ? ?';
       li.querySelector('small').textContent = has ? 'Toca para volver a leer 💌' : s.pista;
+      if (!has && s.pista2) {
+        const p2 = document.createElement('span');
+        p2.className = 'p2'; p2.hidden = true; p2.textContent = '💡 Pista extra: ' + s.pista2;
+        li.querySelector('.sx').appendChild(p2);
+        li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-expanded', 'false');
+        const toggle = () => { p2.hidden = !p2.hidden; li.setAttribute('aria-expanded', String(!p2.hidden)); };
+        li.addEventListener('click', toggle);
+        li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      }
       if (has) {
         li.tabIndex = 0; li.setAttribute('role', 'button');
         let longDone = false;
         li.addEventListener('click', () => { if (longDone) { longDone = false; return; } openEgg(s.id, false); });
         li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEgg(s.id, false); } });
-        // 💗 Carta sorpresa: mantener presionado "El secreto final" (solo con los 7 encontrados)
+        // 💗 Carta sorpresa: mantener presionado "El secreto final" (solo cuando ya lo tiene)
         if (s.id === 'final') {
           let t = 0;
           const stop = () => { clearTimeout(t); li.classList.remove('holding'); };
           li.addEventListener('pointerdown', () => {
-            if (found.length < SECRETS.length) return;
+            if (!found.includes('final')) return;
             longDone = false;
             t = setTimeout(() => {
               t = 0;
@@ -867,8 +942,10 @@ const CONFIG = {
         }
       }
       ul.appendChild(li);
+      if (s.id === 'final') addHeart();
     });
-    if (sorpresa) {
+    function addHeart() {
+      if (!sorpresa) return;
       const li = document.createElement('li');
       li.className = 'sec found heart';
       li.tabIndex = 0; li.setAttribute('role', 'button');
@@ -894,14 +971,14 @@ const CONFIG = {
     if (found.includes(id)) return false;
     found.push(id);
     if (id === 'luna') store('alondra-carta', true);
-    const others = SECRETS.filter((s) => s.id !== 'final');
-    const finalNow = !found.includes('final') && others.every((s) => found.includes(s.id));
+    const finalNow = !found.includes('final') && BASE.every((s) => found.includes(s.id));
     if (finalNow) found.push('final');
     store('alondra-secretos', found);
     drawBook();
     eggQueue.push(id);
     if (finalNow) eggQueue.push('final');
     if ($('egg').hidden) nextEgg();
+    if (found.length >= SECRETS.length) setTimeout(() => cheer('¡Libro completo! 👑', 'lila'), 600);
     return true;
   }
   function nextEgg() { const id = eggQueue.shift(); if (id) openEgg(id, true); }
@@ -1003,6 +1080,9 @@ const CONFIG = {
       <ellipse cx="45" cy="45" rx="8" ry="5" fill="${p.c}" stroke="${p.s}" stroke-width="3"/>
     </svg>`;
   };
+  const peekTotal = document.querySelectorAll('[data-cat]').length;
+  let asomados = load('alondra-asomados', []);
+  if (!Array.isArray(asomados)) asomados = [];
   document.querySelectorAll('[data-cat]').forEach((sec, n) => {
     const [color, lado] = sec.dataset.cat.split(',');
     const b = document.createElement('button');
@@ -1018,6 +1098,10 @@ const CONFIG = {
       const r = b.getBoundingClientRect();
       sparkle(r.left + r.width / 2, r.top, 6);
       setTimeout(() => b.classList.remove('jump'), 1400);
+      if (!asomados.includes(n)) {
+        asomados.push(n); store('alondra-asomados', asomados);
+        if (asomados.length >= peekTotal) unlock('asomados');
+      }
     });
     sec.appendChild(b);
   });
@@ -1085,7 +1169,7 @@ const CONFIG = {
       s.style.cssText = `left:${x}px;top:${y}px`;
       play.appendChild(s);
       setTimeout(() => s.remove(), 1500);
-      mimos++; store('alondra-mimos', mimos); drawMimos();
+      addMimo();
       cazas++; store('alondra-cazas', cazas);
       if (cazas >= 20) unlock('cazadora');
     }, reduce ? 0 : 1000);
@@ -1117,8 +1201,8 @@ const CONFIG = {
 
   /* Pantalla de bienvenida */
   const splash = $('splash');
-  const hideSplash = () => { splash.classList.add('out'); setTimeout(() => splash.remove(), 1000); };
-  if (reduce) splash.remove(); else setTimeout(hideSplash, 1300);
+  const hideSplash = () => { splash.classList.add('out'); setTimeout(() => splash.remove(), 800); };
+  if (reduce) splash.remove(); else setTimeout(hideSplash, 500);
 
   /* Gatito sentado sobre el frasco */
   $('jar-cat').innerHTML = catHead('blanco');
@@ -1139,9 +1223,13 @@ const CONFIG = {
   /* Contador de mimos: cuenta cada vez que toca un gatito */
   let mimos = +load('alondra-mimos', 0) || 0;
   const drawMimos = () => { $('mimos').textContent = mimos; };
+  function addMimo() {
+    mimos++; store('alondra-mimos', mimos); drawMimos();
+    if (mimos >= 100) setTimeout(() => unlock('mimos'), 300);
+  }
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.mascot,.peek,.walker,.tail,.rain-cat,.jar-cat,.foot-cat')) return;
-    mimos++; store('alondra-mimos', mimos); drawMimos();
+    addMimo();
     const m = $('mimos').parentElement;
     m.classList.remove('bump'); void m.offsetWidth; m.classList.add('bump');
   }, true);
@@ -1171,8 +1259,10 @@ const CONFIG = {
   /* Lluvia de gatitos */
   const RAIN_EMO = ['🐱', '😺', '😸', '😻', '🐈', '🐈‍⬛', '😽', '😹'];
   const COLORS = Object.keys(CATS);
+  let rainCaught = 0;
   $('rain').addEventListener('click', () => {
     if (reduce) return;
+    rainCaught = 0;
     for (let i = 0; i < 26; i++) {
       const c = document.createElement('button');
       c.type = 'button'; c.className = 'rain-cat';
@@ -1180,7 +1270,10 @@ const CONFIG = {
       const size = 34 + Math.random() * 30, t = 3 + Math.random() * 3;
       c.style.cssText = `left:${Math.random() * 94}vw;width:${size}px;font-size:${size * .8}px;--t:${t}s;--sp:${(Math.random() - .5) * 540}deg;animation-delay:${Math.random() * 1.8}s`;
       c.innerHTML = Math.random() < .5 ? catHead(COLORS[(Math.random() * COLORS.length) | 0]) : `<span>${RAIN_EMO[(Math.random() * RAIN_EMO.length) | 0]}</span>`;
-      c.addEventListener('click', (e) => { e.stopPropagation(); sparkle(e.clientX, e.clientY, 8); c.remove(); });
+      c.addEventListener('click', (e) => {
+        e.stopPropagation(); sparkle(e.clientX, e.clientY, 8); c.remove();
+        if (++rainCaught >= 10) unlock('lluvia');
+      });
       c.addEventListener('animationend', (e) => { if (e.animationName === 'fall') c.remove(); });
       document.body.appendChild(c);
     }
@@ -1253,7 +1346,8 @@ const CONFIG = {
   footCat.addEventListener('contextmenu', (e) => e.preventDefault());
 
   /* Visitas seguidas */
-  const vis = load('alondra-visitas', { last: '', streak: 0, total: 0 });
+  let vis = load('alondra-visitas', { last: '', streak: 0, total: 0 });
+  if (!vis || typeof vis !== 'object') vis = { last: '', streak: 0, total: 0 };
   if (vis.last !== today) {
     const ayer = new Date(now); ayer.setDate(ayer.getDate() - 1);
     vis.streak = vis.last === dkey(ayer) ? vis.streak + 1 : 1;
@@ -1264,6 +1358,11 @@ const CONFIG = {
   $('streak').textContent = vis.streak > 1
     ? `💫 ${vis.streak} días seguidos visitando tu cielito`
     : vis.total > 1 ? `💫 Has visitado tu cielito ${vis.total} días` : '💫 ¡Bienvenida a tu cielito!';
+  const LOAD_DELAY = reduce ? 300 : 1800; // después de la pantalla de bienvenida
+  if (vis.streak >= 7) setTimeout(() => unlock('racha'), LOAD_DELAY);
+  const checkDawn = () => { const h = new Date().getHours(); if (h >= 5 && h < 8) unlock('madrugadora'); };
+  setTimeout(checkDawn, LOAD_DELAY + 200);
+  setInterval(checkDawn, 60000);
 
   /* Ánimo del día */
   const MOODS = [
@@ -1321,7 +1420,11 @@ const CONFIG = {
     ['😻', 'Gatito enamorado'], ['😽', 'Besito gatuno'], ['😹', 'Gatito risueño'], ['🙀', 'Gatito sorprendido'],
     ['🐟', 'Pescadito para el michi'], ['🧶', 'Bolita de estambre'], ['🥛', 'Lechita'], ['🐭', 'Ratoncito de juguete']
   ];
-  const gifts = load('alondra-regalos', { last: '', hoy: -1, got: [] });
+  let gifts = load('alondra-regalos', { last: '', hoy: -1, got: [] });
+  if (!gifts || typeof gifts !== 'object') gifts = { last: '', hoy: -1, got: [] };
+  if (!Array.isArray(gifts.got)) gifts.got = [];
+  gifts.got = gifts.got.filter((i) => Number.isInteger(i) && STICKERS[i]);
+  if (!STICKERS[gifts.hoy]) gifts.hoy = -1;
   function drawAlbum(newIdx) {
     const a = $('album'); a.replaceChildren();
     STICKERS.forEach((s, i) => {
@@ -1606,6 +1709,29 @@ const CONFIG = {
     }
   });
   updateSaveNote();
+
+  /* Si la página se quedó abierta y ya es otro día, se recarga sola al volver
+     (para el regalito, el mensaje y la racha de hoy). */
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && dkey(new Date()) !== today && $('egg').hidden) location.reload();
+  });
+
+  /* 📊 Contador de visitas (solo si pusiste tu código en CONFIG.contador) */
+  const yo = new URLSearchParams(location.search).get('yo');
+  if (yo === '1' || yo === '0') {
+    try { yo === '1' ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc'); } catch (_) {}
+    cheer(yo === '1' ? 'Tus visitas ya no se cuentan 🙈' : 'Tus visitas se cuentan otra vez 📊', 'gris');
+  }
+  if (CONFIG.contador) {
+    const addCounter = () => {
+      const gc = document.createElement('script');
+      gc.async = true;
+      gc.src = 'https://gc.zgo.at/count.js';
+      gc.dataset.goatcounter = `https://${CONFIG.contador}.goatcounter.com/count`;
+      document.head.appendChild(gc);
+    };
+    if (document.readyState === 'complete') addCounter(); else addEventListener('load', addCounter);
+  }
 })();
 </script>
 </body>
