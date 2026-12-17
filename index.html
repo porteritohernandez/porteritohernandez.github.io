@@ -369,6 +369,65 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 
 .pop{position:fixed;z-index:30;pointer-events:none;font-size:22px;animation:burst 1.2s ease-out forwards}
 
+
+/* ================= 🎄 NAVIDAD Y AÑO NUEVO ================= */
+.flake{position:absolute;top:-12px;left:var(--x);color:#fff;opacity:var(--o,.8);font-size:var(--s,10px);line-height:1;text-shadow:0 0 6px rgba(255,255,255,.7);animation:snow var(--t,12s) linear infinite;animation-delay:var(--w,0s)}
+.lights{position:absolute;top:0;left:24px;right:24px;height:24px;pointer-events:none;z-index:2}
+.lights svg{position:absolute;inset:0;width:100%;height:100%}
+.bulb{position:absolute;width:8px;height:12px;margin:-2px 0 0 -4px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:bulb 1.3s ease-in-out infinite alternate;animation-delay:var(--d)}
+.bulb::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;border-radius:1px;background:#2c4a3e}
+.xmas-stage{position:relative;width:min(100%,320px);margin:4px auto 0;-webkit-tap-highlight-color:transparent}
+.xmas-stage svg.tree{display:block;width:100%;height:auto;overflow:visible}
+.spot{cursor:pointer;outline:none}
+.spot .ring{fill:rgba(255,255,255,.1);stroke:#fff8ec;stroke-width:1.6;stroke-dasharray:3 2.5;transform-box:fill-box;transform-origin:center;animation:spotpulse 1.5s ease-in-out infinite}
+.spot:focus-visible .ring{stroke:var(--b);stroke-width:2.5}
+.spot .plus{fill:#fff8ec;font:700 12px var(--display);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.spot.big .ring{stroke:var(--gold);fill:rgba(255,217,138,.18)}
+.spot.dim{pointer-events:none;opacity:.35}
+.spot.dim .ring{animation:none}
+.orn{font-size:17px;text-anchor:middle;dominant-baseline:central}
+.orn.new{transform-box:fill-box;transform-origin:50% 0;animation:hang .7s cubic-bezier(.3,1.7,.5,1) both}
+.top-star{font-size:30px;text-anchor:middle;dominant-baseline:central;filter:drop-shadow(0 0 6px #ffd98a)}
+.top-star.new{transform-box:fill-box;transform-origin:center;animation:starpop 1s cubic-bezier(.3,1.6,.5,1) both}
+#xlights circle{opacity:.3;transition:opacity .6s}
+.xmas-stage.done #xlights circle{opacity:1;animation:tlight 1.2s ease-in-out infinite alternate}
+.xmas-stage.done #xlights circle:nth-child(3n){animation-delay:.4s}
+.xmas-stage.done #xlights circle:nth-child(3n+1){animation-delay:.8s}
+.xgift{position:absolute;right:4%;bottom:1%;width:70px;height:70px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,rgba(255,158,200,.35),transparent 70%);font-size:46px;line-height:70px;cursor:pointer;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+.xgift.ready{animation:wiggle 1.6s ease-in-out infinite}
+.xgift.nope{animation:tease .35s ease}
+.xgift small{position:absolute;right:-2px;bottom:-6px;padding:1px 8px;border-radius:99px;background:#fff8ec;color:#8a4a6c;font:700 .72rem var(--body);white-space:nowrap;line-height:1.5}
+.xcat{position:absolute;left:3%;bottom:0;width:72px;padding:0;border:0;background:none;cursor:pointer}
+.xcat svg{display:block;width:100%;height:auto}
+.xcat .hat{position:absolute;top:-17px;left:14px;width:44px;rotate:-12deg}
+.xcat.jump{animation:hop .5s ease}
+.ny-clock{display:flex;justify-content:center;gap:8px;margin:2px 0 12px}
+.ny-clock[hidden]{display:none}
+.ny-clock div{min-width:62px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05);text-align:center}
+.ny-clock b{display:block;font-family:var(--display);font-size:1.75rem;font-weight:600;color:var(--cream);line-height:1;font-variant-numeric:tabular-nums}
+.ny-clock span{color:var(--muted);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ny-big{margin:0 0 12px;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,8vw,2.4rem);line-height:1.1}
+.ny-big b{font-weight:inherit;background:linear-gradient(100deg,var(--gold),var(--b),var(--a),var(--gold));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite}
+.ny-big[hidden]{display:none}
+.grapes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}
+.grape{display:grid;place-items:center;padding:8px 2px 6px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05);color:var(--muted);font-size:.68rem;font-weight:800;cursor:pointer;transition:transform .2s,background .2s}
+.grape span{font-size:1.65rem;line-height:1.15}
+.grape:hover:not(:disabled){transform:translateY(-3px)}
+.grape:disabled{cursor:default;opacity:.4}
+.grape.eaten{background:color-mix(in srgb,var(--gold) 16%,transparent);border-color:rgba(255,217,138,.4);color:var(--cream)}
+.grape.eaten span{animation:hop .5s ease}
+.grape-msg{min-height:2.6em;margin:14px 0 0;text-align:center;color:var(--cream);font-family:var(--hand);font-size:1.4rem;line-height:1.25}
+.sky-box{position:relative;height:200px;margin-top:12px;border:1px dashed var(--line);border-radius:20px;background:radial-gradient(circle at 50% 120%,rgba(195,166,255,.25),transparent 60%),linear-gradient(#070b22,#1a1442);overflow:hidden;cursor:crosshair;touch-action:manipulation}
+.sky-box canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky-box .city{position:absolute;left:0;right:0;bottom:0;height:34px;background:#0a0d24;clip-path:polygon(0 60%,6% 60%,6% 30%,12% 30%,12% 55%,20% 55%,20% 10%,26% 10%,26% 50%,34% 50%,34% 35%,40% 35%,40% 65%,48% 65%,48% 20%,52% 0,56% 20%,56% 55%,64% 55%,64% 30%,72% 30%,72% 60%,80% 60%,80% 15%,86% 15%,86% 50%,94% 50%,94% 35%,100% 35%,100% 100%,0 100%);pointer-events:none}
+.fw-full{position:fixed;inset:0;z-index:48;width:100%;height:100%;pointer-events:none}
+@keyframes snow{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx,30px),calc(100vh + 30px)) rotate(360deg)}}
+@keyframes bulb{from{opacity:.35;box-shadow:none}to{opacity:1}}
+@keyframes spotpulse{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}
+@keyframes hang{0%{opacity:0;transform:translateY(-14px) scale(.4)}60%{opacity:1;transform:rotate(10deg)}80%{transform:rotate(-6deg)}100%{transform:none}}
+@keyframes starpop{0%{opacity:0;transform:scale(0) rotate(-180deg)}100%{opacity:1;transform:none}}
+@keyframes tlight{from{opacity:.45}to{opacity:1}}
+
 @keyframes purr{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px) rotate(-1deg)}75%{transform:translateX(1.5px) rotate(1deg)}}
 @keyframes goldfly{0%{transform:translate(0,0) rotate(-24deg);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate(var(--gx,-70vw),var(--gy,35vh)) rotate(-24deg);opacity:0}}
 @keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
@@ -435,6 +494,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
         <path d="M72 54 70 38l12 9zM128 54l2-16-12 9z" fill="#ff9ec8"/>
         <ellipse cx="100" cy="94" rx="50" ry="42" fill="#c9b8f2" stroke="#3b4a8a" stroke-width="4"/>
         <path d="M100 55v12M89 58l3 9M111 58l-3 9" stroke="#9a86d6" stroke-width="4" stroke-linecap="round"/>
+        <g id="hat" style="display:none"><svg x="60" y="10" width="86" height="63" viewBox="0 0 60 44"><path d="M8 34Q22 2 52 9L46 34Z" fill="#e5484d" stroke="#3b4a8a" stroke-width="3" stroke-linejoin="round"/><path d="M14 30q12-16 30-18" fill="none" stroke="#ff8a8e" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><circle cx="52" cy="9" r="6" fill="#fff" stroke="#3b4a8a" stroke-width="2.5"/><rect x="3" y="29" width="47" height="11" rx="5.5" fill="#fff" stroke="#3b4a8a" stroke-width="3"/></svg></g>
         <path id="eyes-closed" d="M70 94q8-9 16 0M114 94q8-9 16 0" fill="none" stroke="#3b4a8a" stroke-width="4" stroke-linecap="round"/>
         <g id="eyes-open" style="display:none"><ellipse cx="78" cy="90" rx="7" ry="9" fill="#3b4a8a"/><ellipse cx="122" cy="90" rx="7" ry="9" fill="#3b4a8a"/><circle cx="80" cy="86" r="3" fill="#fff"/><circle cx="124" cy="86" r="3" fill="#fff"/></g>
         <ellipse cx="68" cy="108" rx="10" ry="6" fill="#ff9ec8" opacity=".8"/><ellipse cx="132" cy="108" rx="10" ry="6" fill="#ff9ec8" opacity=".8"/>
@@ -452,6 +512,30 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
     <p class="date"><span aria-hidden="true">📅</span><span id="date"></span></p>
     <p class="streak" id="streak"></p>
     <p class="tap">toca al gatito para despertarlo, o el cielito para llenarlo de estrellas ✨</p>
+  </section>
+
+  <section class="panel" id="xmas" hidden aria-labelledby="t-xmas">
+    <div class="head"><div class="badge" aria-hidden="true">🎄</div><div><p class="kicker">Navidad en el cielito</p><h2 id="t-xmas">Decora tu arbolito</h2></div></div>
+    <p class="copy" id="xmas-state"></p>
+    <div class="xmas-stage" id="xmas-stage"></div>
+  </section>
+
+  <section class="panel" id="ny" hidden aria-labelledby="t-ny">
+    <div class="head"><div class="badge" aria-hidden="true">🎆</div><div><p class="kicker" id="ny-kick">Año Nuevo</p><h2 id="t-ny">Las 12 uvitas de la suerte</h2></div></div>
+    <p class="ny-big" id="ny-big" hidden></p>
+    <div class="ny-clock" id="ny-clock" aria-live="off"></div>
+    <p class="copy center" id="ny-state"></p>
+    <div class="grapes" id="grapes" role="group" aria-label="Las doce uvas"></div>
+    <p class="grape-msg" id="grape-msg" aria-live="polite"></p>
+    <div class="sky-box" id="sky-box" aria-label="Cielo para lanzar fuegos artificiales">
+      <canvas></canvas><div class="city" aria-hidden="true"></div>
+      <p class="play-hint" id="sky-hint">Toca el cielo para lanzar fuegos artificiales 🎆</p>
+    </div>
+    <p class="copy" style="margin:18px 0 10px">Escribe tu deseo para el año nuevo y se guarda en tu frasquito 🫙</p>
+    <div class="add">
+      <input id="ny-wish" type="text" maxlength="90" placeholder="Este año quiero…" aria-label="Deseo de año nuevo" autocomplete="off">
+      <button class="btn" id="ny-add" type="button" aria-label="Guardar deseo de año nuevo">＋</button>
+    </div>
   </section>
 
   <section class="panel" aria-labelledby="t-msg" data-cat="naranja,der">
@@ -729,6 +813,54 @@ const CONFIG = {
       texto: 'Alondra:\n\nEl cielito se pone de colores al amanecer, y hoy lo viste. 🌅\n\nQue este día empiece bonito, con calma, con un tecito o un cafecito, y con la certeza de que algo bueno te espera.\n\nEl gatito de la luna ya se va a dormir, pero te dejó este mensajito antes. 🌙' }
   ],
 
+  /* 🎄 NAVIDAD Y AÑO NUEVO (se activan solos cada año)
+     - Del 1 de diciembre a fin de febrero aparece "Decora tu arbolito".
+       Puede decorarlo desde ya; el regalito bajo el árbol se abre del 24 de dic. en adelante.
+     - Del 26 de diciembre a fin de febrero aparece "Las 12 uvitas": cuenta regresiva en vivo
+       hasta la medianoche del 31, fuegos artificiales y las uvas se comen desde el 1 de enero.
+     - Si lo ve tarde (en enero o febrero) igual puede hacerlo todo. Las cartas quedan
+       guardadas para siempre en su libro de secretos, en "Recuerdos de temporada".
+     - Del 1 de dic. al 6 de enero: nieve, foquitos y gorrito de Santa en el gatito.
+     🧪 Para probarlo tú (en TU celular), agrega al enlace una fecha falsa:
+         ?fecha=2026-12-24            → Nochebuena
+         ?fecha=2026-12-31T23:59:45   → ver la cuenta regresiva llegar a cero
+         ?fecha=2027-01-01            → comer las uvas
+     ✏️ Cambia las cartas por tus propias palabras. */
+  navidad: {
+    carta: 'Alondra:\n\n' +
+      '¡Feliz Navidad! 🎄✨\n\n' +
+      'Decoraste el arbolito del cielito con tus propios deditos, y quedó precioso. Así como cada adorno encontró su lugar, ojalá esta Navidad todo en tu vida vaya encontrando el suyo.\n\n' +
+      'Te deseo una noche llena de risas, de comida rica, de abrazos calientitos y de gente que te quiere. Que el próximo año te traiga lo que guardaste en tu frasquito de deseos, y muchas sorpresas bonitas que todavía ni imaginas.\n\n' +
+      'Gracias por ser parte de este año. Coincidir contigo fue de las cosas más bonitas que me pasaron. 💙\n\n' +
+      'P. D. Los gatitos del cielito también te desean feliz Navidad. Dicen que se portaron bien y quieren croquetas de regalo. 🐱🎁',
+    firma: '— Porterito 🎄'
+  },
+  anioNuevo: {
+    carta: 'Alondra:\n\n' +
+      '¡Feliz Año Nuevo! 🎆\n\n' +
+      'Te comiste tus doce uvitas, así que ya es oficial: este año viene lleno de cosas buenas para ti. 🍇\n\n' +
+      'Gracias por todo lo bonito del año que se fue: las pláticas, las risas y los ratitos compartidos. Ojalá el año nuevo te trate con muchísimo cariño, te dé fuerza en los días difíciles y te regale montones de motivos para sonreír.\n\n' +
+      'Tu cielito va a seguir aquí, con mensajitos nuevos, gatitos y uno que otro secreto escondido. Y yo también. 💙\n\n' +
+      'P. D. Prometo más sorpresas este año. 🐾✨',
+    firma: '— Porterito 🎆',
+    // Un deseo por cada uva (enero → diciembre)
+    uvas: [
+      'Que empieces el año con calma y con muchas ganas ❄️',
+      'Que te sobren el cariño y los chocolates 💗',
+      'Que florezca algo nuevo y bonito en ti 🌷',
+      'Que te rías hasta que te duela la panza 🌈',
+      'Que se cumpla uno de los deseos de tu frasquito 🌸',
+      'Que te toque un día de sol perfecto ☀️',
+      'Que llegue una aventura que no esperabas 🍦',
+      'Que alguien te sorprenda con un detallito 🌻',
+      'Que te sientas orgullosa de todo lo que has logrado 🍂',
+      'Que tu cumpleaños sea el más bonito de todos 🎂',
+      'Que descanses rico y sin culpa 🌙',
+      'Que cierres el año rodeada de gente que te quiere 🎄'
+    ]
+  },
+  sonido: true, // campanitas al terminar el arbolito y las uvas (false = sin sonido)
+
   /* 📊 CONTADOR DE VISITAS (GoatCounter, gratis).
      1) Crea una cuenta en https://www.goatcounter.com y elige un código, por ejemplo "cielito".
      2) Escribe ese código aquí abajo: contador: 'cielito'
@@ -801,6 +933,24 @@ const CONFIG = {
   const dkey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = new Date();
+  /* 🧪 Fecha de prueba para los eventos (?fecha=2026-12-24 o ?fecha=2026-12-31T23:59:45).
+     Solo cambia Navidad/Año Nuevo; lo demás sigue con la fecha real. */
+  let evOffset = 0;
+  (() => {
+    const q = new URLSearchParams(location.search).get('fecha');
+    if (!q) return;
+    const t = new Date(q.length <= 10 ? q + 'T12:00:00' : q);
+    if (!isNaN(t)) evOffset = t - Date.now();
+  })();
+  const evNow = () => new Date(Date.now() + evOffset);
+  function festivo(d) {
+    const m = d.getMonth(), dd = d.getDate();
+    if (m === 11 && dd === 24) return '¡Feliz Nochebuena! 🎄';
+    if (m === 11 && dd === 25) return '¡Feliz Navidad! 🎄';
+    if (m === 11 && dd === 31) return 'Último día del año ✨';
+    if (m === 0 && dd === 1) return `¡Feliz ${d.getFullYear()}! 🎆`;
+    return '';
+  }
 
   /* Estrellas y estrellas fugaces */
   const sky = $('sky');
@@ -838,7 +988,7 @@ const CONFIG = {
     const p = PERIODS[key];
     const greet = h < 5 ? 'Dulces sueños' : h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
     const emo = h < 5 ? '🌙' : h < 8 ? '🌅' : h < 12 ? '☀️' : h < 17 ? '🌤️' : h < 20 ? '🌇' : '🌙';
-    $('greet').textContent = `${greet} ${emo}`;
+    $('greet').textContent = festivo(evNow()) || `${greet} ${emo}`;
     $('date').textContent = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
     if (key === lastKey) return;
     lastKey = key;
@@ -890,7 +1040,7 @@ const CONFIG = {
   const eggQueue = [];
   let eggIsNew = false;
   function drawBook() {
-    $('letter-sec').hidden = found.length === 0;
+    $('letter-sec').hidden = found.length === 0 && !sorpresa && !recuerdos().length;
     $('sec-count').textContent = `${found.length}/${SECRETS.length}`;
     $('sec-text').textContent = found.length >= SECRETS.length
       ? '¡Encontraste todos los secretos! Eres la guardiana del cielito 👑'
@@ -955,6 +1105,37 @@ const CONFIG = {
       li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEgg(SPECIAL.id, false); } });
       ul.appendChild(li);
     }
+    const rec = recuerdos();
+    if (rec.length) {
+      const sep = document.createElement('li');
+      sep.className = 'sec-sep'; sep.textContent = '🎄 Recuerdos de temporada ✨';
+      ul.appendChild(sep);
+      rec.forEach((id) => {
+        const s = eventLetter(id);
+        const li = document.createElement('li');
+        li.className = 'sec found';
+        li.tabIndex = 0; li.setAttribute('role', 'button');
+        li.innerHTML = `<span class="se" aria-hidden="true">${s.emoji}</span><span class="sx"><b></b><small>Toca para volver a leer 💌</small></span>`;
+        li.querySelector('b').textContent = s.nombre;
+        li.addEventListener('click', () => openEgg(id, false));
+        li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEgg(id, false); } });
+        ul.appendChild(li);
+      });
+    }
+  }
+  /* 🎄 Cartas de temporada guardadas ("navidad-2026", "anio-2027"…) */
+  function recuerdos() {
+    const f = load('alondra-fiestas', {});
+    if (!f || typeof f !== 'object') return [];
+    return Object.keys(f).filter((k) => f[k] && ((/^navidad-\d{4}$/.test(k) && f[k].abierto) || (/^anio-\d{4}$/.test(k) && f[k].fin)))
+      .sort((a, b) => a.slice(-4) - b.slice(-4) || (a < b ? 1 : -1));
+  }
+  function eventLetter(id) {
+    const m = /^(navidad|anio)-(\d{4})$/.exec(id);
+    if (!m) return null;
+    return m[1] === 'navidad'
+      ? { id, emoji: '🎄', nombre: `Navidad ${m[2]}`, titulo: 'Un regalito bajo tu arbolito 🎁', texto: CONFIG.navidad.carta, firma: CONFIG.navidad.firma, kick: '🎄 ¡Feliz Navidad, Alondra! 🎄' }
+      : { id, emoji: '🎆', nombre: `Año Nuevo ${m[2]}`, titulo: `¡Bienvenido, ${m[2]}! 🍇`, texto: CONFIG.anioNuevo.carta, firma: CONFIG.anioNuevo.firma, kick: `🎆 ¡Feliz ${m[2]}! 🎆` };
   }
   /* 💗 Secreto oculto: no aparece en el libro ni en el conteo hasta encontrarlo */
   const SPECIAL = { id: 'corazon', emoji: '💗', nombre: 'Lo que no te había dicho', titulo: 'Este secreto no tenía pista…', texto: CONFIG.declaracion, firma: CONFIG.firmaDeclaracion };
@@ -983,11 +1164,11 @@ const CONFIG = {
   }
   function nextEgg() { const id = eggQueue.shift(); if (id) openEgg(id, true); }
   function openEgg(id, isNew) {
-    const s = id === SPECIAL.id ? SPECIAL : SECRETS.find((x) => x.id === id);
+    const s = id === SPECIAL.id ? SPECIAL : SECRETS.find((x) => x.id === id) || eventLetter(id);
     if (!s) return;
     eggIsNew = isNew;
     $('egg-kick').textContent = isNew
-      ? (id === SPECIAL.id ? '💗 Encontraste el secreto más escondido 💗' : id === 'final' ? '👑 ¡SECRETO FINAL! 👑' : '🐾 ¡Encontraste un secreto! 🐾')
+      ? s.kick || (id === SPECIAL.id ? '💗 Encontraste el secreto más escondido 💗' : id === 'final' ? '👑 ¡SECRETO FINAL! 👑' : '🐾 ¡Encontraste un secreto! 🐾')
       : `${s.emoji} ${s.nombre}`;
     $('egg-title').textContent = s.titulo;
     $('egg-text').textContent = s.texto;
@@ -1209,7 +1390,7 @@ const CONFIG = {
 
   /* Huellitas al tocar la pantalla */
   document.addEventListener('pointerdown', (e) => {
-    if (reduce || e.target.closest('button,input,a,.letter')) return;
+    if (reduce || e.target.closest('button,input,a,.letter,.sky-box,.xmas-stage')) return;
     for (let i = 0; i < 3; i++) {
       const p = document.createElement('span');
       p.className = 'paw'; p.textContent = '🐾';
@@ -1228,7 +1409,7 @@ const CONFIG = {
     if (mimos >= 100) setTimeout(() => unlock('mimos'), 300);
   }
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.mascot,.peek,.walker,.tail,.rain-cat,.jar-cat,.foot-cat')) return;
+    if (!e.target.closest('.mascot,.peek,.walker,.tail,.rain-cat,.jar-cat,.foot-cat,.xcat')) return;
     addMimo();
     const m = $('mimos').parentElement;
     m.classList.remove('bump'); void m.offsetWidth; m.classList.add('bump');
@@ -1418,7 +1599,9 @@ const CONFIG = {
     ['🦊', 'Zorrito'], ['🍯', 'Mielecita'],
     ['🐈', 'Gatito paseador'], ['🐈‍⬛', 'Gatito negro'], ['😺', 'Gatito sonriente'], ['😸', 'Gatito feliz'],
     ['😻', 'Gatito enamorado'], ['😽', 'Besito gatuno'], ['😹', 'Gatito risueño'], ['🙀', 'Gatito sorprendido'],
-    ['🐟', 'Pescadito para el michi'], ['🧶', 'Bolita de estambre'], ['🥛', 'Lechita'], ['🐭', 'Ratoncito de juguete']
+    ['🐟', 'Pescadito para el michi'], ['🧶', 'Bolita de estambre'], ['🥛', 'Lechita'], ['🐭', 'Ratoncito de juguete'],
+    // Stickers de temporada: solo se ganan en los eventos (no salen en el regalito diario)
+    ['🎄', 'Arbolito michi', 'temporada'], ['🎅', 'Michi Santa', 'temporada'], ['🍇', 'Uvitas de la suerte', 'temporada'], ['🎆', 'Fuegos de año nuevo', 'temporada']
   ];
   let gifts = load('alondra-regalos', { last: '', hoy: -1, got: [] });
   if (!gifts || typeof gifts !== 'object') gifts = { last: '', hoy: -1, got: [] };
@@ -1432,7 +1615,7 @@ const CONFIG = {
       const has = gifts.got.includes(i);
       el.className = has ? (i === newIdx ? 'new' : '') : 'no';
       el.textContent = has ? s[0] : '?';
-      el.title = has ? s[1] : 'Aún no lo encuentras';
+      el.title = has ? s[1] : s[2] ? 'Sticker especial de temporada ✨' : 'Aún no lo encuentras';
       a.appendChild(el);
     });
   }
@@ -1449,8 +1632,9 @@ const CONFIG = {
   if (gifts.last === today && gifts.hoy >= 0) showGift(gifts.hoy);
   else $('gift-copy').textContent = `Llevas ${gifts.got.length} de ${STICKERS.length} stickers. ¡Abre el de hoy!`;
   $('gift').addEventListener('click', (e) => {
-    const faltan = STICKERS.map((_, i) => i).filter((i) => !gifts.got.includes(i));
-    const pool = faltan.length ? faltan : STICKERS.map((_, i) => i);
+    const daily = STICKERS.map((_, i) => i).filter((i) => !STICKERS[i][2]);
+    const faltan = daily.filter((i) => !gifts.got.includes(i));
+    const pool = faltan.length ? faltan : daily;
     const i = pool[(Math.random() * pool.length) | 0];
     if (!gifts.got.includes(i)) gifts.got.push(i);
     gifts.last = today; gifts.hoy = i;
@@ -1671,6 +1855,349 @@ const CONFIG = {
   $('wish-add').addEventListener('click', addWish);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') addWish(); });
   render();
+
+  /* ================= 🎄 NAVIDAD Y AÑO NUEVO ================= */
+  (function fiestasDelCielito() {
+    const ev = evNow();
+    const M = ev.getMonth(), D = ev.getDate();
+    const temporada = M === 11 || M <= 1;               // diciembre, enero y febrero
+    if (!temporada) return;
+    const XY = M === 11 ? ev.getFullYear() : ev.getFullYear() - 1; // año de esta Navidad
+    const NY = XY + 1;
+    const NOCHEBUENA = new Date(XY, 11, 24);
+    const NY_AT = new Date(NY, 0, 1);
+    const decor = M === 11 || (M === 0 && D <= 6);      // nieve, foquitos y gorrito
+    const daysTo = (t) => Math.ceil((t - new Date(evNow().getFullYear(), evNow().getMonth(), evNow().getDate())) / 864e5);
+
+    let fiestas = load('alondra-fiestas', {});
+    if (!fiestas || typeof fiestas !== 'object' || Array.isArray(fiestas)) fiestas = {};
+    const KX = 'navidad-' + XY, KN = 'anio-' + NY;
+    const fx = Object.assign({ orn: [], star: false, abierto: false, saludo: false }, fiestas[KX]);
+    const fn = Object.assign({ uvas: [], fin: false, saludo: false }, fiestas[KN]);
+    if (!Array.isArray(fx.orn)) fx.orn = [];
+    if (!Array.isArray(fn.uvas)) fn.uvas = [];
+    const saveF = () => { fiestas[KX] = fx; fiestas[KN] = fn; store('alondra-fiestas', fiestas); };
+
+    /* ---------- Sonidito (campanitas hechas con el navegador, sin descargar nada) ---------- */
+    let actx = null;
+    function melody(seq, beat = .2, vol = .07) {
+      if (!CONFIG.sonido) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        let t = actx.currentTime + .04;
+        seq.forEach(([f, b]) => {
+          if (f) [1, 2, 3].forEach((h, k) => {
+            const o = actx.createOscillator(), g = actx.createGain();
+            o.type = k ? 'triangle' : 'sine'; o.frequency.value = f * h;
+            const len = Math.max(.35, b * beat * 2);
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(vol / (k ? 3 * k : 1), t + .008);
+            g.gain.exponentialRampToValueAtTime(.0001, t + len);
+            o.connect(g).connect(actx.destination); o.start(t); o.stop(t + len + .05);
+          });
+          t += b * beat;
+        });
+      } catch (_) {}
+    }
+    const JINGLE = [[659, 1], [659, 1], [659, 2], [659, 1], [659, 1], [659, 2], [659, 1], [784, 1], [523, 1.5], [587, .5], [659, 4]];
+    const AULD = [[294, 1], [392, 1.5], [392, .5], [392, 1], [494, 1], [440, 1.5], [392, .5], [440, 1], [494, .5], [440, .5], [392, 1.5], [392, .5], [494, 1], [587, 1], [659, 3]];
+    const ding = () => melody([[[1047, 1175, 1319, 1568][(Math.random() * 4) | 0], 1]], .2, .05);
+
+    /* ---------- Fuegos artificiales ---------- */
+    const FW_COLS = ['#ffd98a', '#ff9ec8', '#8fd3ff', '#c3a6ff', '#9be7b8', '#ffffff', '#ffb27a', '#ff7fb0'];
+    function fireworks(canvas) {
+      const ctx = canvas.getContext('2d');
+      let parts = [], rockets = [], raf = 0, W = 0, H = 0;
+      function size() {
+        const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+        if (r.width === W && r.height === H) return;
+        W = r.width; H = r.height;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function burst(x, y) {
+        const c1 = FW_COLS[(Math.random() * FW_COLS.length) | 0], c2 = FW_COLS[(Math.random() * FW_COLS.length) | 0];
+        const n = 50 + ((Math.random() * 30) | 0), heart = Math.random() < .25;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2;
+          let vx, vy;
+          if (heart) { // 💗 algunos explotan en forma de corazón
+            vx = 16 * Math.sin(a) ** 3 / 7; vy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 7;
+          } else { const sp = 1.4 + Math.random() * 2.6; vx = Math.cos(a) * sp; vy = Math.sin(a) * sp; }
+          parts.push({ x, y, vx, vy, life: 1, c: Math.random() < .35 ? c2 : c1, s: 1.4 + Math.random() * 1.3, d: .009 + Math.random() * .008 });
+        }
+      }
+      function frame() {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        rockets = rockets.filter((r) => {
+          r.y += (r.ty - r.y) * .085 - 1.6; r.x += (r.tx - r.x) * .06;
+          ctx.globalAlpha = 1; ctx.fillStyle = '#fff3d6';
+          ctx.beginPath(); ctx.arc(r.x, r.y, 1.8, 0, 6.283); ctx.fill();
+          if (r.y <= r.ty + 3) { burst(r.x, r.y); return false; }
+          return true;
+        });
+        parts = parts.filter((p) => {
+          p.vx *= .985; p.vy = p.vy * .985 + .035; p.x += p.vx; p.y += p.vy; p.life -= p.d;
+          if (p.life <= 0) return false;
+          ctx.globalAlpha = Math.min(1, p.life * 1.4); ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.283); ctx.fill();
+          return true;
+        });
+        ctx.globalAlpha = 1;
+        if (rockets.length || parts.length) raf = requestAnimationFrame(frame);
+        else { raf = 0; ctx.clearRect(0, 0, W, H); }
+      }
+      return {
+        launch(x, y) {
+          size();
+          rockets.push({ x: x + (Math.random() - .5) * 60, y: H + 6, tx: x, ty: y });
+          if (!raf) raf = requestAnimationFrame(frame);
+        }
+      };
+    }
+    let fwFull = null;
+    function fwShow(n, ms) {
+      if (reduce) return;
+      if (!fwFull) {
+        const c = document.createElement('canvas');
+        c.className = 'fw-full'; c.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(c);
+        fwFull = fireworks(c);
+      }
+      for (let i = 0; i < n; i++) setTimeout(() => fwFull.launch(innerWidth * (.12 + Math.random() * .76), innerHeight * (.1 + Math.random() * .35)), i * (ms / n) + Math.random() * 200);
+    }
+
+    function giveSticker(emoji) {
+      const i = STICKERS.findIndex((s) => s[0] === emoji);
+      if (i < 0 || gifts.got.includes(i)) return;
+      gifts.got.push(i); store('alondra-regalos', gifts); drawAlbum(i);
+      if (!$('gift-out').classList.contains('show')) $('gift-copy').textContent = `Llevas ${gifts.got.length} de ${STICKERS.length} stickers. ¡Abre el de hoy!`;
+    }
+
+    /* ---------- Decoración de temporada ---------- */
+    if (decor) {
+      $('hat').style.display = '';
+      const nF = reduce ? 0 : innerWidth < 600 ? 18 : 32;
+      for (let i = 0; i < nF; i++) {
+        const f = document.createElement('i');
+        f.className = 'flake'; f.textContent = Math.random() < .5 ? '❄' : '•';
+        f.style.cssText = `--x:${Math.random() * 100}%;--s:${8 + Math.random() * 10}px;--t:${9 + Math.random() * 10}s;--w:${-Math.random() * 18}s;--dx:${(Math.random() - .5) * 120}px;--o:${.4 + Math.random() * .5}`;
+        sky.appendChild(f);
+      }
+      const L = document.createElement('div');
+      L.className = 'lights'; L.setAttribute('aria-hidden', 'true');
+      let h = '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 1Q12.5 17 25 1T50 1T75 1T100 1" fill="none" stroke="#2c4a3e" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+      const BC = ['#ff5a6e', '#ffd36e', '#7fe0a8', '#8fd3ff', '#ff9ec8', '#c3a6ff'];
+      for (let i = 0; i < 16; i++) {
+        const x = (i + .5) / 16 * 100, u = (x % 25) / 25, y = (1 + 32 * u * (1 - u)) / 10 * 24;
+        h += `<span class="bulb" style="left:${x}%;top:${y}px;--c:${BC[i % BC.length]};--d:${(i % 3) * .45}s"></span>`;
+      }
+      L.innerHTML = h;
+      $('hero').appendChild(L);
+    }
+
+    /* ---------- 🎄 Arbolito ---------- */
+    const xs = $('xmas');
+    xs.hidden = false;
+    const ORN = ['🔔', '🎀', '🐟', '🧶', '🍬', '🍪', '🧦', '❄️'];
+    const SPOTS = [[88, 66], [114, 76], [72, 114], [126, 104], [100, 128], [62, 172], [100, 158], [138, 174]];
+    const TL = [[86, 50], [100, 41], [114, 50], [80, 99], [100, 104], [120, 99], [58, 131], [80, 137], [100, 140], [120, 137], [142, 131], [48, 186], [74, 191], [100, 193], [126, 191], [152, 186]];
+    const TLC = ['#ff5a6e', '#ffd36e', '#8fd3ff', '#ff9ec8', '#fff3d6'];
+    const HAT = '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M8 34Q22 2 52 9L46 34Z" fill="#e5484d" stroke="#3b4a8a" stroke-width="3" stroke-linejoin="round"/><circle cx="52" cy="9" r="6" fill="#fff" stroke="#3b4a8a" stroke-width="2.5"/><rect x="3" y="29" width="47" height="11" rx="5.5" fill="#fff" stroke="#3b4a8a" stroke-width="3"/></svg>';
+    const stage = $('xmas-stage');
+    stage.innerHTML = `<svg class="tree" viewBox="0 0 200 232" role="img" aria-label="Arbolito de Navidad">
+      <ellipse cx="100" cy="222" rx="84" ry="8" fill="rgba(255,255,255,.14)"/>
+      <rect x="88" y="190" width="24" height="30" rx="4" fill="#a8745a" stroke="#3b2a4a" stroke-width="4"/>
+      <path d="M100 108 30 196H170Z" fill="#33966b" stroke="#1d4a45" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M100 58 46 136H154Z" fill="#3ca576" stroke="#1d4a45" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M100 22 62 82H138Z" fill="#48b282" stroke="#1d4a45" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M38 188q20 6 32 2M130 190q16 2 32-4M54 130q14 4 24 0M122 130q14 4 26-2M70 78q10 3 18 0M112 78q10 3 20-2" stroke="#eaf6ff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+      <path d="M84 48Q100 58 116 48M78 97Q100 110 122 97M56 129Q100 146 144 129M46 184Q100 200 154 184" fill="none" stroke="#ffd98a" stroke-width="1.4" stroke-dasharray="1 3" stroke-linecap="round" opacity=".8"/>
+      <g id="xlights">${TL.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${TLC[i % TLC.length]}"/>`).join('')}</g>
+      <g id="xspots"></g><g id="xstar"></g>
+    </svg>
+    <button class="xgift" id="xgift" type="button" aria-label="Regalito bajo el árbol"><span aria-hidden="true">🎁</span><small id="xgift-tag"></small></button>
+    <button class="xcat" id="xcat" type="button" aria-label="Gatito con gorrito de Santa">${catHead('naranja')}<span class="hat">${HAT}</span></button>`;
+
+    function xState() {
+      const n = fx.orn.length, faltan = daysTo(NOCHEBUENA);
+      $('xmas-state').textContent =
+        n < 8 ? `Toca los círculos brillantes para colgar los adornos gatunos (${n}/8) ✨`
+        : !fx.star ? 'Falta lo más importante: ¡toca arriba para poner la estrella! ⭐'
+        : fx.abierto ? 'Tu carta de Navidad quedó guardada en tu libro de secretos 📖💌'
+        : faltan > 0 ? `¡Quedó precioso! 🎄 El regalito se abre en Nochebuena: ${faltan === 1 ? 'falta 1 día' : `faltan ${faltan} días`} 🎁`
+        : '¡Ya es Navidad! Abre el regalito que está bajo el árbol 🎁';
+      const g = $('xgift'), ready = fx.star && faltan <= 0 && !fx.abierto;
+      g.classList.toggle('ready', ready);
+      g.firstElementChild.textContent = fx.abierto ? '💌' : '🎁';
+      $('xgift-tag').textContent = fx.abierto ? 'leer otra vez' : ready ? '¡ábreme!' : faltan > 0 ? 'no abrir hasta el 24' : 'decora primero';
+      stage.classList.toggle('done', fx.star);
+    }
+    function drawTree(nuevo) {
+      $('xspots').innerHTML = SPOTS.map(([x, y], i) => {
+        const k = fx.orn.indexOf(i);
+        return k >= 0
+          ? `<text class="orn${nuevo === i ? ' new' : ''}" x="${x}" y="${y}">${ORN[k]}</text>`
+          : `<g class="spot" data-i="${i}" role="button" tabindex="0" aria-label="Colgar un adorno"><circle class="ring" cx="${x}" cy="${y}" r="9"/><text class="plus" x="${x}" y="${y}">+</text></g>`;
+      }).join('');
+      $('xstar').innerHTML = fx.star
+        ? `<text class="top-star${nuevo === 'star' ? ' new' : ''}" x="100" y="17">⭐</text>`
+        : `<g class="spot big${fx.orn.length < 8 ? ' dim' : ''}" data-i="star" role="button" tabindex="${fx.orn.length < 8 ? -1 : 0}" aria-label="Poner la estrella"><circle class="ring" cx="100" cy="17" r="12"/><text class="plus" x="100" y="17">⭐</text></g>`;
+      xState();
+    }
+    function hang(spot) {
+      const r = spot.getBoundingClientRect(), i = spot.dataset.i;
+      sparkle(r.left + r.width / 2, r.top + r.height / 2, i === 'star' ? 24 : 8);
+      if (i === 'star') {
+        if (fx.orn.length < 8 || fx.star) return;
+        fx.star = true; saveF(); drawTree('star');
+        melody(JINGLE, .17);
+        giveSticker('🎄');
+        cheer('¡Qué arbolito tan bonito! 🎄', 'naranja');
+        for (let k = 0; k < 3; k++) setTimeout(() => sparkle(innerWidth * (.2 + Math.random() * .6), innerHeight * (.2 + Math.random() * .4), 14), 300 + k * 250);
+        return;
+      }
+      const n = +i;
+      if (fx.orn.includes(n)) return;
+      fx.orn.push(n); saveF(); drawTree(n); ding();
+      if (fx.orn.length === 8) setTimeout(() => cheer('¡Ahora la estrella! ⭐', 'blanco'), 500);
+    }
+    $('xmas-stage').addEventListener('click', (e) => { const sp = e.target.closest('.spot'); if (sp) hang(sp); });
+    $('xmas-stage').addEventListener('keydown', (e) => {
+      const sp = e.target.closest('.spot');
+      if (sp && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); hang(sp); }
+    });
+    $('xgift').addEventListener('click', (e) => {
+      const g = e.currentTarget, faltan = daysTo(NOCHEBUENA);
+      if (fx.abierto) { openEgg(KX, false); return; }
+      if (!fx.star || faltan > 0) {
+        g.classList.remove('nope'); void g.offsetWidth; g.classList.add('nope');
+        cheer(!fx.star ? 'Primero decora el arbolito 🎄' : `¡No se vale espiar! Faltan ${faltan} ${faltan === 1 ? 'día' : 'días'} 🙈`, 'blanco');
+        return;
+      }
+      const r = g.getBoundingClientRect();
+      sparkle(r.left + r.width / 2, r.top + r.height / 2, 26);
+      fx.abierto = true; saveF(); xState();
+      giveSticker('🎅');
+      drawBook();
+      melody(JINGLE, .17);
+      setTimeout(() => openEgg(KX, true), 500);
+    });
+    const XCAT_SAYS = ['¡Jo, jo, jo! 🎅', '¡Miau-ry Christmas! 🎄', '¿Te gusta mi gorrito?', 'Yo cuido los regalos 🎁', 'Ese moñito es mío 🎀'];
+    $('xcat').addEventListener('click', (e) => {
+      const c = e.currentTarget;
+      c.classList.remove('jump'); void c.offsetWidth; c.classList.add('jump');
+      const r = c.getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top, 8);
+      cheer(XCAT_SAYS[(Math.random() * XCAT_SAYS.length) | 0], 'naranja');
+    });
+    drawTree();
+    // Saludo especial la primera vez que entra desde Nochebuena
+    if (ev >= NOCHEBUENA && !fx.saludo && ev < NY_AT) {
+      fx.saludo = true; saveF();
+      setTimeout(() => { cheer('¡Feliz Navidad, Alondra! 🎄', 'naranja'); for (let k = 0; k < 4; k++) setTimeout(() => sparkle(innerWidth * (.2 + Math.random() * .6), innerHeight * (.15 + Math.random() * .4), 14), k * 250); }, reduce ? 300 : 1600);
+    }
+
+    /* ---------- 🎆 Año Nuevo ---------- */
+    const nyVisible = M !== 11 || D >= 26;
+    if (!nyVisible) return;
+    const ny = $('ny');
+    ny.hidden = false;
+    if (ev >= NY_AT) xs.parentNode.insertBefore(ny, xs); // ya en enero, las uvas van primero
+    $('ny-kick').textContent = `Año Nuevo ${NY}`;
+    const skyFw = fireworks(ny.querySelector('.sky-box canvas'));
+    $('sky-box').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      skyFw.launch(e.clientX - r.left, Math.min(e.clientY - r.top, r.height - 50));
+      $('sky-hint').style.opacity = 0;
+    });
+    const MESES = MONTHS.map((m) => m[4]);
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const gWrap = $('grapes');
+    gWrap.innerHTML = MONTHS.map((m, i) => `<button class="grape" type="button" data-i="${i}" aria-label="Uva de ${m[4]}"><span aria-hidden="true">🍇</span>${m[0]}</button>`).join('');
+    const isNew = () => evNow() >= NY_AT;
+    function drawGrapes() {
+      const ok = isNew();
+      gWrap.querySelectorAll('.grape').forEach((b) => {
+        const i = +b.dataset.i, eaten = fn.uvas.includes(i);
+        b.disabled = !ok;
+        b.classList.toggle('eaten', eaten);
+        b.firstElementChild.textContent = eaten ? '✨' : '🍇';
+      });
+      const n = fn.uvas.length;
+      $('ny-state').textContent = !ok ? 'Las uvitas se comen cuando el reloj llegue a cero. Cada una trae un deseo para un mes 🍇'
+        : n === 0 ? 'Cómete tus 12 uvitas (en el orden que quieras): cada una trae un deseo para un mes del año 🍇'
+        : n < 12 ? `Llevas ${n} de 12 uvitas… ¡sigue! 🍇`
+        : 'Tus 12 deseos ya van en camino ✨ Toca una uva para volver a leerla. Tu carta quedó en tu libro de secretos 📖';
+    }
+    function drawClock() {
+      const diff = NY_AT - evNow();
+      if (diff <= 0) {
+        $('ny-clock').hidden = true;
+        $('ny-big').hidden = false; $('ny-big').innerHTML = `<b>¡Feliz ${NY}!</b> 🎆`;
+        return false;
+      }
+      const s = Math.floor(diff / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, ss = s % 60;
+      const pad = (v) => String(v).padStart(2, '0');
+      $('ny-clock').innerHTML = (d ? `<div><b>${d}</b><span>${d === 1 ? 'día' : 'días'}</span></div>` : '') +
+        `<div><b>${pad(h)}</b><span>horas</span></div><div><b>${pad(m)}</b><span>min</span></div><div><b>${pad(ss)}</b><span>seg</span></div>`;
+      $('ny-clock').setAttribute('aria-label', `Faltan ${d} días, ${h} horas, ${m} minutos y ${ss} segundos para ${NY}`);
+      return true;
+    }
+    if (drawClock()) {
+      const iv = setInterval(() => {
+        if (drawClock()) return;
+        clearInterval(iv);
+        // 🎉 ¡Medianoche con la página abierta!
+        fn.saludo = true; saveF();
+        drawGrapes();
+        fwShow(14, 6000);
+        melody(AULD, .32);
+        cheer(`¡Feliz ${NY}! 🎆`, 'lila');
+        for (let k = 0; k < 6; k++) setTimeout(() => skyFw.launch(Math.random() * gWrap.offsetWidth, 30 + Math.random() * 80), k * 400);
+      }, 1000);
+    } else if (!fn.saludo) {
+      // Primera visita del año nuevo: fuegos artificiales de bienvenida
+      fn.saludo = true; saveF();
+      setTimeout(() => { fwShow(10, 4500); cheer(`¡Feliz ${NY}, Alondra! 🎆`, 'lila'); }, reduce ? 300 : 1400);
+    }
+    gWrap.addEventListener('click', (e) => {
+      const b = e.target.closest('.grape');
+      if (!b || b.disabled) return;
+      const i = +b.dataset.i;
+      $('grape-msg').textContent = `${cap(MESES[i])}: ${CONFIG.anioNuevo.uvas[i] || '¡Un mes precioso! ✨'}`;
+      if (fn.uvas.includes(i)) return;
+      fn.uvas.push(i); saveF(); drawGrapes();
+      const r = b.getBoundingClientRect();
+      sparkle(r.left + r.width / 2, r.top + r.height / 2, 8);
+      melody([[523 * 2 ** (i / 12), 1]], .15, .05);
+      if (fn.uvas.length === 12 && !fn.fin) {
+        fn.fin = true; saveF(); drawGrapes();
+        giveSticker('🍇'); giveSticker('🎆');
+        fwShow(16, 5000);
+        melody(AULD, .32);
+        cheer('¡12 uvitas! 🍇✨', 'lila');
+        drawBook();
+        setTimeout(() => openEgg(KN, true), reduce ? 400 : 3200);
+      }
+    });
+    drawGrapes();
+    // Deseo de año nuevo → al frasquito
+    const nyIn = $('ny-wish');
+    const addNy = () => {
+      const v = nyIn.value.trim();
+      if (!v) { nyIn.focus(); return; }
+      wishes.unshift({ t: '🎆 ' + v, d: false }); save(); render();
+      nyIn.value = '';
+      const r = $('ny-add').getBoundingClientRect();
+      sparkle(r.left + r.width / 2, r.top, 14);
+      cheer('¡Guardado en tu frasquito! 🫙', 'blanco');
+    };
+    $('ny-add').addEventListener('click', addNy);
+    nyIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') addNy(); });
+  })();
 
   /* Copia de respaldo: todo lo guardado en un código para pasarlo a otro dispositivo */
   const bkMsg = (t) => { $('bk-msg').textContent = t; };
